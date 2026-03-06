@@ -377,6 +377,67 @@ def generate():
         write_page(f"{ROOT}/solutions/data-analytics/{slug}.html", html)
 
 
+    # --- Agentic As A Service Solutions ---
+
+    aaas_solutions = [
+        {"title": "Agentic Assessment & Strategy", "href": "agentic-assessment-and-strategy.html", "desc": "Identify and prioritize enterprise processes ripe for agentic automation — from order-to-cash and procure-to-pay to month-end close and IT operations."},
+        {"title": "Agent Design & Development", "href": "agent-design-and-development.html", "desc": "Custom AI agent development using Symphony's orchestration framework — rule-based, conversational, and ambient autonomous agents tailored to your enterprise processes."},
+        {"title": "Orchestration Platform Deployment", "href": "orchestration-platform-deployment.html", "desc": "End-to-end deployment of Symphony orchestration across SAP, Salesforce, and cloud environments — from pilot use case to enterprise-wide autonomous operations."},
+        {"title": "Agentic Integration Services", "href": "agentic-integration-services.html", "desc": "Connect AI agents to your enterprise systems — SAP, Salesforce, ServiceNow, Workday, and custom APIs with Symphony-managed cross-platform orchestration."},
+        {"title": "Agentic Operations & Monitoring", "href": "agentic-operations-and-monitoring.html", "desc": "Ongoing management of autonomous operations — Symphony-powered observability, agent performance tuning, exception management, and continuous optimization."},
+        {"title": "Tri-Modal Intelligence Enablement", "href": "tri-modal-intelligence-enablement.html", "desc": "Evolve your operations through BCS's three intelligence modalities — Rule-Based Orchestration, Conversational Agentic (AI + human), and Ambient Agentic (fully autonomous)."},
+    ]
+
+    content = l1_landing("Agentic As A Service", "Solutions", "Enterprise agentic automation from the World's First Agentic System Integrator. We design, build, deploy, and operate AI agents that automate your enterprise processes — from assessment to fully autonomous operations.", "BCS delivers Agentic As A Service — a complete offering for enterprises that want AI agents automating their operations without building the capability in-house. We bring Symphony's orchestration control plane, pre-built agent patterns for 400+ enterprise use cases, and the tri-modal intelligence framework that evolves operations from rule-based automation to fully autonomous AI. Whether it's automating SAP operations, orchestrating cross-platform workflows, or building custom AI agents — BCS delivers it as a managed service.", aaas_solutions, related_platforms=["Symphony", "Anugal", "DQView"])
+    html = page_template("Agentic As A Service", "Agentic automation as a managed service — AI agent design, orchestration deployment, and autonomous operations by BCS.", "agentic as a service, AI agents, enterprise automation, orchestration, Symphony, autonomous operations, agentic system integrator, AaaS", [("Solutions", "../index.html"), ("Agentic As A Service", None)], content, canonical_path="solutions/agentic-as-a-service/index.html")
+    write_page(f"{ROOT}/solutions/agentic-as-a-service/index.html", html)
+
+    aaas_details = [
+        ("Agentic Assessment & Strategy", "Identify and prioritize enterprise processes ripe for agentic automation. We assess your operations landscape, quantify automation potential, and deliver a phased roadmap from quick-win rule-based orchestration to fully autonomous AI operations.",
+         [{"title": "Process Mining & Automation Scoring", "desc": "Analyze your enterprise processes across SAP, Salesforce, and operations workflows — scoring each for agentic automation potential based on volume, complexity, exception rates, and business impact."},
+          {"title": "Orchestration Density Analysis", "desc": "Measure your current orchestration density (automation per process per FTE) and model the target state — quantifying headcount reallocation, cost reduction, and throughput gains."},
+          {"title": "Tri-Modal Roadmap", "desc": "Phased roadmap evolving operations through three modalities — starting with Rule-Based Orchestration for immediate ROI, progressing to Conversational Agentic, and ultimately achieving Ambient Agentic autonomy."},
+          {"title": "Business Case & ROI Model", "desc": "Detailed ROI projection for each agentic use case — comparing current manual costs against Symphony-orchestrated autonomous operations with payback period and ongoing savings."}],
+         "agentic assessment, automation strategy, orchestration density, process mining, enterprise automation roadmap, agentic system integrator"),
+        ("Agent Design & Development", "Custom AI agent development using Symphony's orchestration framework — from single-task rule-based agents to multi-step conversational agents to fully autonomous ambient agents that handle enterprise processes end-to-end.",
+         [{"title": "Rule-Based Agent Development", "desc": "Deterministic agents for high-volume, well-defined processes — invoice matching, payment reconciliation, system monitoring alerts, and routine SAP transaction processing with guaranteed accuracy."},
+          {"title": "Conversational Agentic Development", "desc": "AI + human collaboration agents — handling complex scenarios like customer dispute resolution, procurement exceptions, and S/4HANA migration decisions where AI proposes and humans approve."},
+          {"title": "Ambient Agentic Development", "desc": "Fully autonomous agents for end-to-end process execution — month-end close orchestration, autonomous incident resolution, proactive supply chain optimization, and self-healing IT operations."},
+          {"title": "Agent Testing & Validation", "desc": "Comprehensive agent testing with DQView-validated test data, scenario simulation, edge case validation, and production-readiness certification before autonomous deployment."}],
+         "AI agent development, agentic automation, rule-based agents, conversational AI, autonomous agents, Symphony agents, agentic system integrator"),
+        ("Orchestration Platform Deployment", "End-to-end deployment of Symphony's orchestration control plane across your enterprise — from single pilot use case to organization-wide autonomous operations spanning SAP, Salesforce, and cloud environments.",
+         [{"title": "Symphony Pilot Deployment", "desc": "Rapid 6-8 week pilot deploying Symphony on a high-impact use case — proving autonomous operations value with measurable KPIs before scaling enterprise-wide."},
+          {"title": "Enterprise Symphony Rollout", "desc": "Phased enterprise deployment of Symphony across departments and business processes — standardized orchestration patterns, governance frameworks, and change management."},
+          {"title": "Anugal Security Integration", "desc": "Anugal-governed access controls for all agentic operations — ensuring AI agents operate within defined security boundaries with full audit trails and compliance enforcement."},
+          {"title": "DQView Data Enablement", "desc": "DQView integration ensuring agents operate on clean, validated data — profiling, quality scoring, and scrambling for non-production agent testing environments."}],
+         "Symphony deployment, orchestration platform, agentic operations, enterprise automation deployment, pilot to production, agentic system integrator"),
+        ("Agentic Integration Services", "Connect AI agents to your enterprise ecosystem — Symphony-orchestrated integration with SAP, Salesforce, ServiceNow, Workday, and any system via APIs, events, and middleware.",
+         [{"title": "SAP Agentic Connectors", "desc": "Pre-built Symphony connectors for SAP S/4HANA, ECC, BW, Ariba, SuccessFactors, and CPI — enabling AI agents to read, write, and orchestrate SAP transactions autonomously."},
+          {"title": "Salesforce & Agentforce Integration", "desc": "Symphony-Agentforce integration bridging SAP and Salesforce — enabling cross-platform autonomous operations where Salesforce agents trigger SAP workflows and vice versa."},
+          {"title": "ServiceNow & ITSM Integration", "desc": "Connect Symphony agents to ServiceNow for autonomous IT service management — ticket creation, routing, resolution, and change management with self-healing capabilities."},
+          {"title": "Custom API & Event Integration", "desc": "Symphony-managed integration with any REST/SOAP/GraphQL API or event-driven system — Kafka, RabbitMQ, Azure Event Hub, and AWS EventBridge for real-time agentic workflows."}],
+         "agentic integration, SAP integration, Salesforce Agentforce, ServiceNow automation, API orchestration, enterprise integration, agentic system integrator"),
+        ("Agentic Operations & Monitoring", "Ongoing management of your autonomous operations — Symphony-powered observability, agent performance dashboards, exception management, SLA monitoring, and continuous optimization.",
+         [{"title": "Agentic Operations Center", "desc": "Centralized monitoring of all autonomous operations — real-time dashboards showing agent health, process throughput, exception rates, and orchestration density metrics across the enterprise."},
+          {"title": "Exception Management", "desc": "Intelligent exception handling with tri-modal escalation — agents auto-resolve known patterns, escalate ambiguous cases to human-AI collaboration, and learn from each resolution to expand autonomy."},
+          {"title": "Performance Optimization", "desc": "Continuous agent performance tuning — analyzing execution patterns, identifying bottlenecks, optimizing orchestration flows, and expanding autonomous coverage based on operational data."},
+          {"title": "SLA & Compliance Monitoring", "desc": "Automated SLA tracking and compliance monitoring for all agentic operations — Anugal-governed audit trails, regulatory reporting, and governance dashboards for leadership."}],
+         "agentic operations, autonomous monitoring, agent performance, exception management, SLA monitoring, operations center, agentic system integrator"),
+        ("Tri-Modal Intelligence Enablement", "Evolve your enterprise operations through BCS's three intelligence modalities — a structured journey from rule-based automation to human-AI collaboration to fully autonomous AI operations.",
+         [{"title": "Modality 1: Rule-Based Orchestration", "desc": "Foundation layer — deterministic automation for well-defined, repeatable processes. Symphony executes predefined workflows with 100% predictability, handling high-volume transactions across SAP and enterprise systems."},
+          {"title": "Modality 2: Conversational Agentic", "desc": "Collaboration layer — AI agents that reason about complex scenarios and propose actions for human approval. Ideal for exceptions, edge cases, and high-stakes decisions where AI augments human judgment."},
+          {"title": "Modality 3: Ambient Agentic", "desc": "Autonomy layer — fully autonomous AI operations where agents independently manage end-to-end enterprise processes, self-heal issues, and continuously optimize without human intervention."},
+          {"title": "Maturity Assessment & Evolution", "desc": "Assess your current position on the tri-modal maturity scale and get a personalized evolution roadmap — with clear milestones, readiness criteria, and success metrics for each modality transition."}],
+         "tri-modal intelligence, agentic maturity, rule-based orchestration, conversational AI, ambient autonomous, enterprise AI evolution, agentic system integrator"),
+    ]
+
+    for item in aaas_details:
+        slug = slugify(item[0])
+        content = detail_page(item[0], "Agentic As A Service", item[1], item[2])
+        html = page_template(item[0], item[1][:160], item[3], [("Solutions", "../index.html"), ("Agentic As A Service", "index.html"), (item[0], None)], content, canonical_path=f"solutions/agentic-as-a-service/{slug}.html")
+        write_page(f"{ROOT}/solutions/agentic-as-a-service/{slug}.html", html)
+
+
     # --- 4. SERVICES PAGES ---
 
     # SAP Services

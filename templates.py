@@ -69,7 +69,7 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
                   article_meta=None, json_ld=None, extra_css=None,
                   geo_meta=None,
                   cta_title="Ready for Near-Zero Touch Enterprise Operations?",
-                  cta_desc="See how BCS \u2014 the Agentic System Integrator \u2014 delivers autonomous operations through Symphony, DQView, and Anugal."):
+                  cta_desc="See how BCS \u2014 the World's First Agentic System Integrator \u2014 delivers autonomous operations through Symphony, DQView, and Anugal."):
     """Generate a full HTML page with SEO enhancements.
 
     Args:
@@ -222,7 +222,7 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
     <div class="container">
       <div class="footer-bottom">
         <p>&copy; 2026 Business Core Solutions. All rights reserved.</p>
-        <p>The Agentic System Integrator.</p>
+        <p>The World's First Agentic System Integrator.</p>
       </div>
     </div>
   </footer>

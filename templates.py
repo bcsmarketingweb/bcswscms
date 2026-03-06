@@ -154,7 +154,7 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
     extra_css_html = ""
     if extra_css:
         for css_file in extra_css:
-            extra_css_html += f'\n  <link rel="stylesheet" href="{css_file}">'
+            extra_css_html += f'\n  <link rel="stylesheet" href="{"../" * depth}css/{css_file}">'
 
     # --- JSON-LD structured data ---
     breadcrumb_ld = generate_breadcrumb_jsonld(breadcrumbs)

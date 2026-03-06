@@ -21,7 +21,7 @@ SITE_URL = "https://www.businesscoresolutions.com"
 def generate_homepage(lang):
     """Generate translated homepage HTML for the given language."""
     # depth from /de/ or /nl/ to root is 1
-    css_path = "../css/style.css"
+    css_path = "../css/style.css?v=2"
     logo_path = "../BCS Logo_White.png"
     home_path = "index.html"  # self-link within language folder
     en_home = "../index.html"
@@ -894,7 +894,7 @@ def generate_homepage(lang):
     }}
   }});
   </script>
-<script src="../js/main.js"></script>
+<script src="../js/main.js?v=2"></script>
 </body>
 </html>'''
 

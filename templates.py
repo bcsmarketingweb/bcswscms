@@ -9,6 +9,12 @@ import os
 import json
 import datetime
 
+try:
+    from translations import t as _t
+except ImportError:
+    def _t(key, lang="en"):
+        return f"[{key}]"
+
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -69,7 +75,8 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
                   article_meta=None, json_ld=None, extra_css=None,
                   geo_meta=None,
                   cta_title="Ready for Near-Zero Touch Enterprise Operations?",
-                  cta_desc="See how BCS \u2014 the World's First Agentic System Integrator \u2014 delivers autonomous operations through Symphony, DQView, and Anugal."):
+                  cta_desc="See how BCS \u2014 the World's First Agentic System Integrator \u2014 delivers autonomous operations through Symphony, DQView, and Anugal.",
+                  lang="en"):
     """Generate a full HTML page with SEO enhancements.
 
     Args:
@@ -87,6 +94,7 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
         extra_css:      Optional list of CSS file paths to include after pages.css.
         cta_title:      CTA section heading.
         cta_desc:       CTA section description text.
+        lang:           Language code ('en', 'de', 'nl'). Default 'en'.
 
     Returns:
         Complete HTML string.
@@ -95,8 +103,38 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
     home_path = "../" * depth + "index.html"
     logo_path = "../" * depth + "BCS Logo_White.png"
 
+    # --- Language-aware labels ---
+    lbl_home = _t("tpl_home", lang)
+    lbl_solutions = _t("nav_solutions", lang)
+    lbl_platforms = _t("nav_platforms", lang)
+    lbl_services = _t("nav_services", lang)
+    lbl_insights = _t("nav_insights", lang)
+    lbl_about = _t("nav_about", lang)
+    lbl_book_demo = _t("nav_book_demo", lang)
+    lbl_explore = _t("tpl_explore_platforms", lang)
+    lbl_footer_rights = _t("footer_rights", lang)
+    lbl_footer_tagline = _t("footer_tagline", lang)
+
+    # --- Language switcher HTML ---
+    lang_switcher = ""
+    if lang != "en":
+        lang_prefix = "../" * depth
+        lang_switcher = f'''
+      <div class="lang-switcher">
+        <a href="{lang_prefix}index.html" class="lang-link">EN</a>
+        <a href="{lang_prefix}de/index.html" class="lang-link{"" if lang != "de" else " active"}">DE</a>
+        <a href="{lang_prefix}nl/index.html" class="lang-link{"" if lang != "nl" else " active"}">NL</a>
+      </div>'''
+    else:
+        lang_switcher = f'''
+      <div class="lang-switcher">
+        <a href="{home_path}" class="lang-link active">EN</a>
+        <a href="{"../" * depth}de/index.html" class="lang-link">DE</a>
+        <a href="{"../" * depth}nl/index.html" class="lang-link">NL</a>
+      </div>'''
+
     # --- Breadcrumb navigation HTML ---
-    bc_html = f'<a href="{home_path}">Home</a>'
+    bc_html = f'<a href="{home_path}">{lbl_home}</a>'
     for i, (label, href) in enumerate(breadcrumbs):
         if href:
             bc_html += f' <span class="bc-sep">/</span> <a href="{href}">{label}</a>'
@@ -169,7 +207,7 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
   </script>'''
 
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -190,13 +228,13 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
         <span class="logo-text">Business Core Solutions</span>
       </a>
       <ul class="nav-links">
-        <li class="nav-item"><a href="{home_path}#solutions" class="nav-link">Solutions</a></li>
-        <li class="nav-item"><a href="{home_path}#platforms" class="nav-link">Platforms</a></li>
-        <li class="nav-item"><a href="{home_path}#services" class="nav-link">Services</a></li>
-        <li class="nav-item"><a href="{"../" * depth}insights/index.html" class="nav-link">Insights</a></li>
-        <li class="nav-item"><a href="{home_path}#about" class="nav-link">About</a></li>
-      </ul>
-      <a href="{home_path}#cta" class="nav-cta">Book a Demo</a>
+        <li class="nav-item"><a href="{home_path}#solutions" class="nav-link">{lbl_solutions}</a></li>
+        <li class="nav-item"><a href="{home_path}#platforms" class="nav-link">{lbl_platforms}</a></li>
+        <li class="nav-item"><a href="{home_path}#services" class="nav-link">{lbl_services}</a></li>
+        <li class="nav-item"><a href="{"../" * depth}insights/index.html" class="nav-link">{lbl_insights}</a></li>
+        <li class="nav-item"><a href="{home_path}#about" class="nav-link">{lbl_about}</a></li>
+      </ul>{lang_switcher}
+      <a href="{home_path}#cta" class="nav-cta">{lbl_book_demo}</a>
     </nav>
   </header>
 
@@ -212,8 +250,8 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
       <h2>{cta_title}</h2>
       <p>{cta_desc}</p>
       <div class="page-cta-buttons">
-        <a href="{home_path}#cta" class="btn-primary">Book a Demo</a>
-        <a href="{home_path}" class="btn-secondary">Explore Platforms</a>
+        <a href="{home_path}#cta" class="btn-primary">{lbl_book_demo}</a>
+        <a href="{home_path}" class="btn-secondary">{lbl_explore}</a>
       </div>
     </div>
   </section>
@@ -221,8 +259,8 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
   <footer class="page-footer">
     <div class="container">
       <div class="footer-bottom">
-        <p>&copy; 2026 Business Core Solutions. All rights reserved.</p>
-        <p>The World's First Agentic System Integrator.</p>
+        <p>{lbl_footer_rights}</p>
+        <p>{lbl_footer_tagline}</p>
       </div>
     </div>
   </footer>
@@ -234,8 +272,10 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
 # Content templates
 # ---------------------------------------------------------------------------
 
-def l1_landing(title, tag, subtitle, description, children, related_platforms=None, depth=2):
+def l1_landing(title, tag, subtitle, description, children, related_platforms=None, depth=2, lang="en"):
     """L1 landing page with hero + child cards grid."""
+    lbl_learn = _t("tpl_learn_more", lang)
+    lbl_rel = _t("tpl_related_platforms", lang)
     cards = ""
     for child in children:
         cards += f'''
@@ -245,7 +285,7 @@ def l1_landing(title, tag, subtitle, description, children, related_platforms=No
           </div>
           <h3>{child['title']}</h3>
           <p>{child['desc']}</p>
-          <span class="card-link">Learn more &rarr;</span>
+          <span class="card-link">{lbl_learn} &rarr;</span>
         </a>'''
 
     platforms_html = ""
@@ -254,7 +294,7 @@ def l1_landing(title, tag, subtitle, description, children, related_platforms=No
         platforms_html = f'''
     <section class="page-section">
       <div class="container">
-        <h2 class="page-section-title">Related BCS Platforms</h2>
+        <h2 class="page-section-title">{lbl_rel}</h2>
         <div class="rel-tags">{tags}</div>
       </div>
     </section>'''
@@ -278,8 +318,9 @@ def l1_landing(title, tag, subtitle, description, children, related_platforms=No
 {platforms_html}'''
 
 
-def detail_page(title, tag, description, features, keywords_list=None, why_bcs=None, depth=2):
+def detail_page(title, tag, description, features, keywords_list=None, why_bcs=None, depth=2, lang="en"):
     """Detail page for L2/L3 items."""
+    lbl_why = _t("tpl_why_bcs", lang)
     feat_html = ""
     for f in features:
         feat_html += f'''
@@ -299,7 +340,7 @@ def detail_page(title, tag, description, features, keywords_list=None, why_bcs=N
         why_html = f'''
     <section class="page-section dark-section">
       <div class="container">
-        <h2 class="page-section-title">Why BCS</h2>
+        <h2 class="page-section-title">{lbl_why}</h2>
         <ul class="why-list">{items}</ul>
       </div>
     </section>'''

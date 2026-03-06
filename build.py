@@ -490,7 +490,17 @@ def main():
     except Exception as exc:
         print(f"  ERROR running generate_industries: {exc}")
 
-    # 3. Generate sitemap
+    # 3. Generate multilingual pages (DE, NL)
+    print("\n--- Generating multilingual pages ---")
+    try:
+        from generate_i18n import generate as gen_i18n
+        gen_i18n()
+    except ImportError:
+        print("  WARNING: generate_i18n module not found, skipping.")
+    except Exception as exc:
+        print(f"  ERROR running generate_i18n: {exc}")
+
+    # 4. Generate sitemap
     print("\n--- Generating sitemap ---")
     try:
         generate_sitemap(ROOT, SITE_URL)

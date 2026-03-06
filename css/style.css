@@ -351,6 +351,32 @@ address { font-style: normal; }
   font-size: 0.875rem;
 }
 
+/* Language Switcher */
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-right: 0.75rem;
+}
+.lang-link {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+  letter-spacing: 0.05em;
+}
+.lang-link:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.1);
+}
+.lang-link.active {
+  color: #fff;
+  background: rgba(255,255,255,0.15);
+}
+
 /* Dropdown */
 .has-dropdown {
   position: relative;

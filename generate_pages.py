@@ -608,6 +608,69 @@ def generate():
 
 
     # =====================================================
+    # DATA PRACTICE SERVICES
+    # =====================================================
+
+    data_practice_svc = [
+        {"title": "Data Strategy & Assessment", "href": "data-strategy-assessment.html", "desc": "Comprehensive data landscape analysis across Azure, AWS, GCP, and SAP — identifying automation opportunities, data maturity gaps, and a Symphony-informed roadmap to modern data operations."},
+        {"title": "Data Platform Setup", "href": "data-platform-setup.html", "desc": "End-to-end data platform provisioning on Azure Synapse, AWS Redshift, GCP BigQuery, SAP BW/4HANA, and SAP Datasphere — architected for scale with Symphony-orchestrated deployment."},
+        {"title": "Data Platform Management", "href": "data-platform-management.html", "desc": "Symphony-powered autonomous data platform operations — monitoring, patching, performance tuning, and cost optimization across Azure, AWS, GCP, and SAP data environments."},
+        {"title": "Data Migration & Integration", "href": "data-migration-integration.html", "desc": "DQView-validated data migration and integration across cloud and on-premise data platforms — ETL/ELT orchestration with near-zero touch data pipeline management."},
+        {"title": "Data Governance & Quality", "href": "data-governance-quality.html", "desc": "DQView-powered data quality management with Anugal-governed data access controls — cataloging, lineage, profiling, and compliance across all data platforms."},
+        {"title": "Data Analytics & BI", "href": "data-analytics-bi.html", "desc": "Business intelligence and analytics solutions on SAP Analytics Cloud, Power BI, Looker, and QuickSight — self-service analytics with Symphony-orchestrated data pipelines."},
+    ]
+
+    content = l1_landing("Data Practice", "Services", "Data services from the World's First Agentic System Integrator. Setting up, managing, and optimizing data platforms across Azure, AWS, GCP, SAP BW, and Datasphere — with Symphony-orchestrated automation and DQView-governed data quality.", "BCS delivers comprehensive data practice services powered by the Agentic System Integrator approach. From setting up enterprise data platforms on Azure, AWS, GCP, SAP BDC, SAP BW/4HANA, and SAP Datasphere to managing them with Symphony-orchestrated autonomous operations — we help enterprises build modern data foundations. DQView ensures data quality, scrambling, and ETL governance. Anugal governs data access and identity. The result: data platforms that run with near-zero touch operations and orchestration density that scales.", data_practice_svc, related_platforms=["DQView", "Symphony", "Anugal"])
+    html = page_template("Data Practice — Data Platform Services", "Data platform setup and management services on Azure, AWS, GCP, SAP BW, and Datasphere by BCS — the World's First Agentic System Integrator.", "data platform services, data practice, Azure data, AWS data, GCP BigQuery, SAP BW, SAP Datasphere, SAP BDC, data migration, data governance, data analytics", [("Services", "../index.html"), ("Data Practice", None)], content, canonical_path="solutions/data-practice/index.html")
+    write_page(f"{ROOT}/solutions/data-practice/index.html", html)
+
+    data_practice_details = [
+        ("Data Strategy & Assessment", "Comprehensive data landscape assessment across Azure, AWS, GCP, and SAP ecosystems — identifying automation opportunities, platform consolidation paths, and a Symphony-informed roadmap to modern, autonomous data operations.",
+         [{"title": "Data Maturity Assessment", "desc": "Evaluate your current data landscape across cloud and on-premise platforms — assessing data quality, governance gaps, integration complexity, and automation readiness with Symphony-informed scoring."},
+          {"title": "Platform Rationalization", "desc": "Analyze your data platform sprawl across Azure, AWS, GCP, SAP BW, and Datasphere — identifying consolidation opportunities, cost optimization paths, and the right multi-cloud data architecture."},
+          {"title": "Data Automation Roadmap", "desc": "Symphony-informed roadmap identifying which data operations can achieve near-zero touch — from ETL pipelines to data quality monitoring to access governance with Anugal."},
+          {"title": "Business Case Development", "desc": "Quantified ROI analysis for data platform modernization — comparing current operational costs against Symphony-orchestrated autonomous data operations with DQView quality assurance."}],
+         "data strategy consulting, data assessment, data maturity, data platform rationalization, agentic system integrator"),
+        ("Data Platform Setup", "End-to-end data platform provisioning on Azure Synapse, AWS Redshift, GCP BigQuery, SAP BW/4HANA, SAP BDC, and SAP Datasphere — architected for scale with Symphony-orchestrated deployment and DQView-governed data quality from day one.",
+         [{"title": "Azure Data Platform", "desc": "Set up Azure Data Factory, Synapse Analytics, Azure Databricks, and Azure Data Lake — Symphony-orchestrated provisioning with automated security configuration and DQView quality gates."},
+          {"title": "AWS Data Platform", "desc": "Deploy AWS Glue, Redshift, Lake Formation, EMR, and Athena — Symphony-managed infrastructure-as-code provisioning with automated networking, IAM, and data catalog setup."},
+          {"title": "GCP Data Platform", "desc": "Provision BigQuery, Dataflow, Cloud Composer, and Dataproc — Symphony-orchestrated deployment with automated data governance policies and cost controls from the start."},
+          {"title": "SAP BW, BDC & Datasphere", "desc": "Set up SAP BW/4HANA, SAP Business Data Cloud, and SAP Datasphere — federated data modeling, replication services, and integration with existing SAP landscapes orchestrated by Symphony."}],
+         "data platform setup, Azure Synapse, AWS Redshift, GCP BigQuery, SAP BW, SAP Datasphere, SAP BDC, data lake, agentic system integrator"),
+        ("Data Platform Management", "Symphony-powered autonomous data platform operations across Azure, AWS, GCP, and SAP — monitoring, patching, performance tuning, and cost optimization with near-zero touch orchestration density.",
+         [{"title": "Autonomous Platform Monitoring", "desc": "Symphony-orchestrated 24x7 monitoring across all data platforms — autonomous anomaly detection, self-healing incident response, and tri-modal intelligence escalation for complex issues."},
+          {"title": "Performance Tuning & Optimization", "desc": "Symphony-driven continuous performance optimization — query tuning, partition management, caching strategies, and resource allocation across Azure, AWS, GCP, and SAP data platforms."},
+          {"title": "Patch & Upgrade Management", "desc": "Symphony-orchestrated autonomous patching and version upgrades for data platforms — zero-downtime deployments with DQView-validated data integrity checks before and after every change."},
+          {"title": "Cost Governance", "desc": "Symphony-managed cloud data platform cost optimization — autonomous reserved capacity management, right-sizing recommendations, and spending alerts across multi-cloud data environments."}],
+         "data platform management, managed data services, data platform operations, cloud data management, agentic system integrator"),
+        ("Data Migration & Integration", "DQView-validated data migration and integration across cloud and on-premise platforms — Symphony-orchestrated ETL/ELT pipelines with near-zero touch data movement at enterprise scale.",
+         [{"title": "Cloud Data Migration", "desc": "Symphony-orchestrated data migration from on-premise to Azure, AWS, or GCP data platforms — DQView-validated integrity checks at every stage with automated rollback capabilities."},
+          {"title": "SAP Data Migration", "desc": "Specialized SAP BW to BW/4HANA and SAP Datasphere migrations — Symphony-managed cutover sequences with DQView data quality validation and Anugal-governed access continuity."},
+          {"title": "ETL/ELT Pipeline Orchestration", "desc": "Symphony-managed data pipeline orchestration across Azure Data Factory, AWS Glue, GCP Dataflow, and SAP Data Services — autonomous scheduling, monitoring, and error handling."},
+          {"title": "Cross-Platform Integration", "desc": "Real-time and batch data integration between SAP, Salesforce, and cloud data platforms — Symphony-orchestrated data flows with DQView quality gates and automated schema mapping."}],
+         "data migration services, ETL orchestration, data integration, SAP data migration, cloud data migration, agentic system integrator"),
+        ("Data Governance & Quality", "DQView-powered enterprise data quality management with Anugal-governed data access controls — cataloging, lineage tracking, profiling, and compliance across all data platforms.",
+         [{"title": "DQView Data Quality", "desc": "DQView-powered continuous data quality monitoring — automated profiling, anomaly detection, data scrambling for non-production environments, and quality scoring across all platforms."},
+          {"title": "Data Catalog & Lineage", "desc": "Enterprise data cataloging with end-to-end lineage tracking — from source systems through transformation layers to consumption endpoints across Azure, AWS, GCP, and SAP."},
+          {"title": "Anugal Data Access Governance", "desc": "Anugal-governed data access management — role-based and attribute-based access controls across data platforms, ensuring compliance with GDPR, HIPAA, and SOX requirements."},
+          {"title": "Master Data Management", "desc": "Cross-platform master data governance with DQView-validated golden records — deduplication, standardization, and synchronization across SAP, Salesforce, and cloud data stores."}],
+         "data governance, data quality, DQView, data catalog, data lineage, master data management, Anugal, agentic system integrator"),
+        ("Data Analytics & BI", "Business intelligence and analytics solutions on SAP Analytics Cloud, Power BI, Looker, and QuickSight — self-service analytics powered by Symphony-orchestrated data pipelines and DQView-governed data quality.",
+         [{"title": "SAP Analytics Cloud", "desc": "SAP Analytics Cloud implementation with Symphony-orchestrated data connections to BW/4HANA, Datasphere, and S/4HANA — planning, predictive analytics, and real-time dashboards."},
+          {"title": "Power BI & Azure Analytics", "desc": "Microsoft Power BI deployment with Azure Synapse and Databricks integration — Symphony-managed data refresh pipelines and DQView-validated data quality for trusted insights."},
+          {"title": "GCP Looker & BigQuery Analytics", "desc": "Looker and BigQuery analytics deployment with Symphony-orchestrated data pipelines — semantic modeling, governed metrics, and self-service exploration at scale."},
+          {"title": "Self-Service Analytics Enablement", "desc": "Governed self-service analytics frameworks with DQView-certified datasets, Anugal-managed access policies, and Symphony-automated data preparation pipelines for business users."}],
+         "data analytics, business intelligence, SAP Analytics Cloud, Power BI, Looker, BigQuery, self-service analytics, agentic system integrator"),
+    ]
+
+    for item in data_practice_details:
+        slug = slugify(item[0])
+        content = detail_page(item[0], "Data Practice", item[1], item[2])
+        html = page_template(item[0], item[1][:160], item[3], [("Services", "../index.html"), ("Data Practice", "index.html"), (item[0], None)], content, canonical_path=f"solutions/data-practice/{slug}.html")
+        write_page(f"{ROOT}/solutions/data-practice/{slug}.html", html)
+
+
+    # =====================================================
     # INSIGHTS PAGES
     # =====================================================
 

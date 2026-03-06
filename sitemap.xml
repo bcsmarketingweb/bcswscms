@@ -116,6 +116,31 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.businesscoresolutions.com/insights/events/asi-roundtable-near-zero-touch.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/events/dreamforce-2026-san-francisco.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/events/gartner-it-infrastructure-cloud-forum.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/events/opentext-world-2026.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/events/sap-sapphire-2026-orlando.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.businesscoresolutions.com/insights/index.html</loc>
     <lastmod>2026-03-06</lastmod>
     <priority>0.9</priority>
@@ -126,12 +151,102 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.businesscoresolutions.com/insights/newsroom/anugal-iga-500-applications.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/newsroom/bcs-sap-gold-partner-status.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/newsroom/gartner-peer-insights-bcs-rating.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/newsroom/rise-of-agentic-system-integrator.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/newsroom/symphony-400-autonomous-use-cases.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.businesscoresolutions.com/insights/success-stories.html</loc>
     <lastmod>2026-03-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.businesscoresolutions.com/insights/success-stories/calvin-klein-content-symphony.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/success-stories/fortune-500-anugal-identity-governance.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/success-stories/global-bank-financial-close-symphony.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/success-stories/healthcare-hipaa-compliance-dqview.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/success-stories/heineken-sap-system-refreshes-symphony.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/success-stories/pg-basis-effort-reduction-symphony.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/success-stories/saas-platform-revenue-cloud-symphony.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.businesscoresolutions.com/insights/webinars.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/webinars/anugal-iga-autonomous-identity-governance.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/webinars/dqview-s4hana-migrations.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/webinars/orchestration-density-vs-consultant-density.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/webinars/symphony-agentforce-cross-platform.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/webinars/symphony-deep-dive-orchestration-control-plane.html</loc>
+    <lastmod>2026-03-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.businesscoresolutions.com/insights/webinars/tri-modal-intelligence-in-practice.html</loc>
     <lastmod>2026-03-06</lastmod>
     <priority>0.7</priority>
   </url>

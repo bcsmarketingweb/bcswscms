@@ -86,6 +86,332 @@ collections:
         name: "body"
         widget: "markdown"
 
+  - name: "events"
+    label: "Events"
+    folder: "content/events"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "md"
+    format: "yaml-frontmatter"
+    editor:
+      preview: false
+    fields:
+      - label: "Title"
+        name: "title"
+        widget: "string"
+        pattern:
+          - ".{10,100}"
+          - "Title must be between 10 and 100 characters"
+
+      - label: "Event Date"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+
+      - label: "Type"
+        name: "type"
+        widget: "select"
+        options:
+          - "Conference"
+          - "Forum"
+          - "Meetup"
+          - "Workshop"
+          - "Summit"
+
+      - label: "Description"
+        name: "description"
+        widget: "text"
+        pattern:
+          - ".{50,160}"
+          - "Description must be between 50 and 160 characters for SEO"
+        hint: "SEO meta description. Keep between 50-160 characters."
+
+      - label: "Keywords"
+        name: "keywords"
+        widget: "string"
+        required: false
+        hint: "Comma-separated keywords for SEO"
+
+      - label: "CTA Text"
+        name: "cta"
+        widget: "string"
+        default: "Learn more"
+        hint: "Call-to-action button text (e.g. Book a meeting, Register now)"
+
+      - label: "CTA Link"
+        name: "cta_link"
+        widget: "string"
+        required: false
+        hint: "URL for the call-to-action button"
+
+      - label: "Location"
+        name: "location"
+        widget: "string"
+        required: false
+        hint: "Event location (e.g. Orlando, FL)"
+
+      - label: "GEO Region"
+        name: "geo_region"
+        widget: "string"
+        required: false
+        hint: "ISO 3166 region code (e.g. US-FL, US-CA, DE-BY)"
+
+      - label: "GEO Place Name"
+        name: "geo_placename"
+        widget: "string"
+        required: false
+        hint: "City or place name for GEO tag (e.g. Orlando, San Francisco)"
+
+      - label: "Featured Image"
+        name: "featured_image"
+        widget: "image"
+        required: false
+        hint: "Recommended size: 1200x630px. Max file size: 5MB."
+        media_library:
+          config:
+            max_file_size: 5242880
+
+      - label: "Draft"
+        name: "draft"
+        widget: "boolean"
+        default: true
+
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+
+  - name: "webinars"
+    label: "Webinars"
+    folder: "content/webinars"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "md"
+    format: "yaml-frontmatter"
+    editor:
+      preview: false
+    fields:
+      - label: "Title"
+        name: "title"
+        widget: "string"
+        pattern:
+          - ".{10,100}"
+          - "Title must be between 10 and 100 characters"
+
+      - label: "Date"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+
+      - label: "Type"
+        name: "type"
+        widget: "select"
+        options:
+          - "Live"
+          - "On-Demand"
+
+      - label: "Description"
+        name: "description"
+        widget: "text"
+        pattern:
+          - ".{50,160}"
+          - "Description must be between 50 and 160 characters for SEO"
+        hint: "SEO meta description. Keep between 50-160 characters."
+
+      - label: "Keywords"
+        name: "keywords"
+        widget: "string"
+        required: false
+        hint: "Comma-separated keywords for SEO"
+
+      - label: "CTA Text"
+        name: "cta"
+        widget: "string"
+        default: "Register now"
+        hint: "Call-to-action button text (e.g. Register now, Watch replay)"
+
+      - label: "CTA Link"
+        name: "cta_link"
+        widget: "string"
+        required: false
+        hint: "URL for the registration or replay link"
+
+      - label: "Featured Image"
+        name: "featured_image"
+        widget: "image"
+        required: false
+        hint: "Recommended size: 1200x630px. Max file size: 5MB."
+        media_library:
+          config:
+            max_file_size: 5242880
+
+      - label: "Draft"
+        name: "draft"
+        widget: "boolean"
+        default: true
+
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+
+  - name: "success-stories"
+    label: "Success Stories"
+    folder: "content/success-stories"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "md"
+    format: "yaml-frontmatter"
+    editor:
+      preview: false
+    fields:
+      - label: "Title"
+        name: "title"
+        widget: "string"
+        pattern:
+          - ".{10,100}"
+          - "Title must be between 10 and 100 characters"
+
+      - label: "Date"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+
+      - label: "Industry"
+        name: "type"
+        widget: "select"
+        options:
+          - "Manufacturing"
+          - "CPG"
+          - "BFSI"
+          - "Retail"
+          - "Healthcare"
+          - "High Tech"
+          - "Life Sciences"
+          - "Energy & Utilities"
+          - "Public Sector"
+          - "Professional Services"
+          - "Enterprise"
+
+      - label: "Description"
+        name: "description"
+        widget: "text"
+        pattern:
+          - ".{50,160}"
+          - "Description must be between 50 and 160 characters for SEO"
+        hint: "SEO meta description. Keep between 50-160 characters."
+
+      - label: "Keywords"
+        name: "keywords"
+        widget: "string"
+        required: false
+        hint: "Comma-separated keywords for SEO"
+
+      - label: "CTA Text"
+        name: "cta"
+        widget: "string"
+        default: "Read story"
+
+      - label: "Featured Image"
+        name: "featured_image"
+        widget: "image"
+        required: false
+        hint: "Recommended size: 1200x630px. Max file size: 5MB."
+        media_library:
+          config:
+            max_file_size: 5242880
+
+      - label: "Draft"
+        name: "draft"
+        widget: "boolean"
+        default: true
+
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+
+  - name: "newsroom"
+    label: "Newsroom"
+    folder: "content/newsroom"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "md"
+    format: "yaml-frontmatter"
+    editor:
+      preview: false
+    fields:
+      - label: "Title"
+        name: "title"
+        widget: "string"
+        pattern:
+          - ".{10,100}"
+          - "Title must be between 10 and 100 characters"
+
+      - label: "Date"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+
+      - label: "Type"
+        name: "type"
+        widget: "select"
+        options:
+          - "Press Release"
+          - "Analyst Mention"
+          - "BCS in Media"
+          - "Partnership"
+          - "Award"
+
+      - label: "Description"
+        name: "description"
+        widget: "text"
+        pattern:
+          - ".{50,160}"
+          - "Description must be between 50 and 160 characters for SEO"
+        hint: "SEO meta description. Keep between 50-160 characters."
+
+      - label: "Keywords"
+        name: "keywords"
+        widget: "string"
+        required: false
+        hint: "Comma-separated keywords for SEO"
+
+      - label: "CTA Text"
+        name: "cta"
+        widget: "string"
+        default: "Read more"
+        hint: "Call-to-action text (e.g. Read release, Read article)"
+
+      - label: "CTA Link"
+        name: "cta_link"
+        widget: "string"
+        required: false
+        hint: "URL to external article or press release"
+
+      - label: "Featured Image"
+        name: "featured_image"
+        widget: "image"
+        required: false
+        hint: "Recommended size: 1200x630px. Max file size: 5MB."
+        media_library:
+          config:
+            max_file_size: 5242880
+
+      - label: "Draft"
+        name: "draft"
+        widget: "boolean"
+        default: true
+
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+
   - name: "settings"
     label: "Settings"
     files:
@@ -100,3 +426,15 @@ collections:
           - label: "Tagline"
             name: "tagline"
             widget: "string"
+
+          - label: "Default GEO Region"
+            name: "default_geo_region"
+            widget: "string"
+            required: false
+            hint: "Default ISO 3166 region code (e.g. US-NJ)"
+
+          - label: "Default GEO Place Name"
+            name: "default_geo_placename"
+            widget: "string"
+            required: false
+            hint: "Default city/place name for GEO tags"

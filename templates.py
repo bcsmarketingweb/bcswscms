@@ -67,6 +67,7 @@ def generate_breadcrumb_jsonld(breadcrumbs):
 def page_template(title, description, keywords, breadcrumbs, content_html, depth=2,
                   canonical_path=None, og_image=None, og_type="website",
                   article_meta=None, json_ld=None, extra_css=None,
+                  geo_meta=None,
                   cta_title="Ready for Near-Zero Touch Enterprise Operations?",
                   cta_desc="See how BCS \u2014 the Agentic System Integrator \u2014 delivers autonomous operations through Symphony, DQView, and Anugal."):
     """Generate a full HTML page with SEO enhancements.
@@ -138,6 +139,17 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
         if article_meta.get("section"):
             article_html += f'\n  <meta property="article:section" content="{article_meta["section"]}">'
 
+    # --- GEO meta tags ---
+    geo_html = ""
+    if geo_meta:
+        if geo_meta.get("region"):
+            geo_html += f'\n  <meta name="geo.region" content="{geo_meta["region"]}">'
+        if geo_meta.get("placename"):
+            geo_html += f'\n  <meta name="geo.placename" content="{geo_meta["placename"]}">'
+        if geo_meta.get("position"):
+            geo_html += f'\n  <meta name="geo.position" content="{geo_meta["position"]}">'
+            geo_html += f'\n  <meta name="ICBM" content="{geo_meta["position"].replace(";", ", ")}">'
+
     # --- Extra CSS links ---
     extra_css_html = ""
     if extra_css:
@@ -163,7 +175,7 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title} | Business Core Solutions</title>
   <meta name="description" content="{description}">
-  <meta name="keywords" content="{keywords}">{canonical_html}{og_html}{twitter_html}{article_html}
+  <meta name="keywords" content="{keywords}">{canonical_html}{og_html}{twitter_html}{article_html}{geo_html}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -428,6 +440,82 @@ def blog_post_page(title, date, author, category, body_html,
         </div>
       </div>
     </section>
+{related_html}'''
+
+
+def content_detail_page(title, date, category, body_html, cta_text=None,
+                        cta_link=None, featured_image=None, location=None,
+                        related_items=None, section_name="Insights"):
+    """Detail page for events, webinars, success stories, and newsroom items.
+
+    Args:
+        title:          Item title.
+        date:           Publication/event date (datetime.date or string).
+        category:       Category label shown in the hero.
+        body_html:      Body content as HTML.
+        cta_text:       Optional call-to-action button text.
+        cta_link:       Optional call-to-action URL.
+        featured_image: Optional path/URL to a featured image.
+        location:       Optional location string (for events).
+        related_items:  Optional list of dicts with 'slug', 'type', 'title' keys.
+        section_name:   Name of the parent section (e.g. 'Events', 'Webinars').
+
+    Returns:
+        HTML string for the page content (to be wrapped by page_template).
+    """
+    date_formatted = date.strftime("%B %d, %Y") if hasattr(date, 'strftime') else str(date)
+    location_html = f'<span class="blog-reading-time">{location}</span>' if location else ''
+    image_html = f'''
+    <div class="blog-featured-image">
+      <img src="{featured_image}" alt="{title}" loading="lazy">
+    </div>''' if featured_image else ''
+
+    cta_html = ''
+    if cta_text and cta_link:
+        cta_html = f'''
+    <div style="text-align:center;margin:2rem 0;">
+      <a href="{cta_link}" class="btn-primary" target="_blank" rel="noopener">{cta_text}</a>
+    </div>'''
+
+    related_html = ''
+    if related_items:
+        cards = ''
+        for p in related_items[:3]:
+            cards += f'''
+            <a href="{p['slug']}.html" class="blog-related-card">
+              <span class="insight-type">{p['type']}</span>
+              <h4>{p['title']}</h4>
+              <span class="card-link">Read more &rarr;</span>
+            </a>'''
+        related_html = f'''
+    <section class="page-section">
+      <div class="container">
+        <h2 class="page-section-title">Related {section_name}</h2>
+        <div class="blog-related-grid">{cards}
+        </div>
+      </div>
+    </section>'''
+
+    return f'''
+    <section class="page-hero blog-hero">
+      <div class="container">
+        <span class="page-tag">{category}</span>
+        <h1 class="page-title">{title}</h1>
+        <div class="blog-meta">
+          <span class="blog-date">{date_formatted}</span>
+          {location_html}
+        </div>
+      </div>
+    </section>
+    {image_html}
+    <article class="blog-article">
+      <div class="container blog-container">
+        <div class="blog-content">
+          {body_html}
+          {cta_html}
+        </div>
+      </div>
+    </article>
 {related_html}'''
 
 

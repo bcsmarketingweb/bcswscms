@@ -41,6 +41,7 @@ from templates import (
     slugify,
     page_template,
     blog_post_page,
+    content_detail_page,
     insights_listing,
     write_page,
     generate_sitemap,
@@ -243,6 +244,218 @@ def build_blogs():
 
 
 # ---------------------------------------------------------------------------
+# Generic content builder (events, webinars, success stories, newsroom)
+# ---------------------------------------------------------------------------
+
+def _parse_date(raw_date):
+    """Normalise a date value to a datetime.date object."""
+    if isinstance(raw_date, str):
+        try:
+            return datetime.datetime.strptime(raw_date, "%Y-%m-%d").date()
+        except ValueError:
+            return datetime.date.today()
+    elif isinstance(raw_date, datetime.datetime):
+        return raw_date.date()
+    elif isinstance(raw_date, datetime.date):
+        return raw_date
+    return datetime.date.today()
+
+
+def build_content_type(content_dir_name, output_dir, section_label,
+                       listing_description, listing_meta_desc, listing_keywords,
+                       schema_type="Article"):
+    """Read Markdown files from a content directory and generate HTML pages.
+
+    Args:
+        content_dir_name: Directory name under content/ (e.g. 'events').
+        output_dir:       Output directory name under insights/ (e.g. 'events').
+        section_label:    Human-readable section name (e.g. 'Events').
+        listing_description: Hero description for listing page.
+        listing_meta_desc:   Meta description for listing page.
+        listing_keywords:    Meta keywords for listing page.
+        schema_type:         JSON-LD schema type.
+
+    Returns:
+        List of item data dicts.
+    """
+    content_dir = os.path.join(ROOT, "content", content_dir_name)
+    if not os.path.isdir(content_dir):
+        print(f"  No {content_dir_name} content directory found, skipping.")
+        return []
+
+    md_files = sorted(glob.glob(os.path.join(content_dir, "*.md")), reverse=True)
+    if not md_files:
+        print(f"  No Markdown files found in content/{content_dir_name}/, skipping.")
+        return []
+
+    items = []
+    md_extensions = ["extra", "codehilite", "toc", "tables", "smarty"]
+
+    for md_file in md_files:
+        try:
+            post = frontmatter.load(md_file)
+        except Exception as exc:
+            print(f"  WARNING: Could not parse {md_file}: {exc}")
+            continue
+
+        if post.get("draft", False):
+            print(f"  Skipping draft: {os.path.basename(md_file)}")
+            continue
+
+        html_content = md.markdown(post.content, extensions=md_extensions)
+
+        basename = os.path.splitext(os.path.basename(md_file))[0]
+        parts = basename.split("-", 3)
+        if len(parts) > 3 and parts[0].isdigit():
+            url_slug = parts[3]
+        else:
+            url_slug = basename
+
+        item_data = {
+            "title": post.get("title", url_slug.replace("-", " ").title()),
+            "date": _parse_date(post.get("date", datetime.date.today())),
+            "type": post.get("type", section_label),
+            "description": post.get("description", ""),
+            "keywords": post.get("keywords", ""),
+            "featured_image": post.get("featured_image", ""),
+            "cta": post.get("cta", "Read more"),
+            "cta_link": post.get("cta_link", ""),
+            "slug": url_slug,
+            "html_content": html_content,
+            "location": post.get("location", ""),
+            "geo_region": post.get("geo_region", ""),
+            "geo_placename": post.get("geo_placename", ""),
+        }
+        items.append(item_data)
+
+    print(f"\n--- Building {len(items)} {content_dir_name} ---")
+
+    out_dir = os.path.join(ROOT, "insights", output_dir)
+    os.makedirs(out_dir, exist_ok=True)
+
+    for item in items:
+        output_path = f"insights/{output_dir}/{item['slug']}.html"
+
+        related = [i for i in items if i["slug"] != item["slug"]][:3]
+
+        detail_html = content_detail_page(
+            title=item["title"],
+            date=item["date"],
+            category=item["type"],
+            body_html=item["html_content"],
+            cta_text=item["cta"] if item["cta_link"] else None,
+            cta_link=item["cta_link"] or None,
+            featured_image=item["featured_image"] or None,
+            location=item["location"] or None,
+            related_items=related,
+            section_name=section_label,
+        )
+
+        item_jsonld = json.dumps({
+            "@context": "https://schema.org",
+            "@type": schema_type,
+            "name": item["title"],
+            "description": item["description"],
+            "startDate": str(item["date"]) if schema_type == "Event" else None,
+            "datePublished": str(item["date"]),
+            "publisher": {
+                "@type": "Organization",
+                "name": "Business Core Solutions",
+                "url": SITE_URL,
+            },
+        }, indent=2)
+
+        geo_meta = None
+        if item.get("geo_region") or item.get("geo_placename"):
+            geo_meta = {
+                "region": item.get("geo_region", ""),
+                "placename": item.get("geo_placename", ""),
+            }
+
+        html = page_template(
+            item["title"],
+            item["description"],
+            item["keywords"],
+            [
+                ("Insights", "../index.html"),
+                (section_label, "index.html"),
+                (item["title"], None),
+            ],
+            detail_html,
+            depth=2,
+            canonical_path=output_path,
+            og_image=item["featured_image"] or None,
+            json_ld=item_jsonld,
+            geo_meta=geo_meta,
+            extra_css=["blog.css"],
+        )
+        write_page(os.path.join(ROOT, output_path), html)
+
+    # Generate listing page
+    listing_items = [
+        {
+            "type": i["type"],
+            "title": i["title"],
+            "desc": i["description"],
+            "href": f"{output_dir}/{i['slug']}.html",
+            "cta": i["cta"],
+        }
+        for i in items
+    ]
+
+    listing_content = insights_listing(
+        section_label, "Insights", listing_description, listing_items, depth=1,
+    )
+    listing_html = page_template(
+        section_label,
+        listing_meta_desc,
+        listing_keywords,
+        [("Insights", "index.html"), (section_label, None)],
+        listing_content,
+        depth=1,
+        canonical_path=f"insights/{output_dir}.html",
+    )
+    write_page(os.path.join(ROOT, "insights", f"{output_dir}.html"), listing_html)
+
+    return items
+
+
+def build_events():
+    return build_content_type(
+        "events", "events", "Events",
+        "Meet the Agentic System Integrator — BCS at SAP Sapphire, Dreamforce, Gartner forums, and industry events presenting Symphony, DQView, and Anugal.",
+        "BCS events — conferences, forums, and meetups",
+        "bcs events, sap sapphire, dreamforce, opentext world",
+        schema_type="Event",
+    )
+
+def build_webinars():
+    return build_content_type(
+        "webinars", "webinars", "Webinars",
+        "Live and on-demand sessions on Symphony orchestration, DQView data quality, Anugal governance, tri-modal intelligence, and the Agentic System Integrator model.",
+        "BCS webinars on enterprise transformation, orchestration, and AI",
+        "enterprise webinars, sap automation webinar, ai orchestration",
+    )
+
+def build_success_stories():
+    return build_content_type(
+        "success-stories", "success-stories", "Success Stories",
+        "Real outcomes powered by Symphony, DQView, and Anugal — how the Agentic System Integrator model delivers results traditional SIs cannot sustain.",
+        "BCS customer success stories across manufacturing, BFSI, retail, and more",
+        "enterprise transformation case studies, sap success stories",
+    )
+
+def build_newsroom():
+    return build_content_type(
+        "newsroom", "newsroom", "Newsroom",
+        "Press coverage of BCS as the category-defining Agentic System Integrator — Symphony, DQView, Anugal, and the near-zero touch operations revolution.",
+        "BCS newsroom — press releases, analyst coverage, and media mentions",
+        "bcs press releases, enterprise technology news",
+        schema_type="NewsArticle",
+    )
+
+
+# ---------------------------------------------------------------------------
 # Main entry point
 # ---------------------------------------------------------------------------
 
@@ -251,8 +464,12 @@ def main():
     print("  BCS Website Build")
     print("=" * 50)
 
-    # 1. Build blog posts from Markdown
+    # 1. Build all content types from Markdown
     posts = build_blogs()
+    events = build_events()
+    webinars = build_webinars()
+    stories = build_success_stories()
+    news = build_newsroom()
 
     # 2. Run existing page generators
     print("\n--- Generating solutions & insights pages ---")
@@ -284,7 +501,8 @@ def main():
     total_html = len(glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True))
     print(f"\n{'=' * 50}")
     print(f"  Build complete! {total_html} HTML pages total.")
-    print(f"  {len(posts)} blog posts generated.")
+    print(f"  {len(posts)} blog posts, {len(events)} events, {len(webinars)} webinars,")
+    print(f"  {len(stories)} success stories, {len(news)} newsroom items generated.")
     print(f"{'=' * 50}")
 
 

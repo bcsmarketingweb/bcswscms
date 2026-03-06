@@ -316,6 +316,67 @@ def generate():
         write_page(f"{ROOT}/solutions/enterprise-content/{slug}.html", html)
 
 
+    # --- Data & Analytics Solutions ---
+
+    data_analytics_solutions = [
+        {"title": "SAP BW/4HANA", "href": "sap-bw4hana.html", "desc": "Next-generation SAP data warehousing — real-time analytics, simplified data modeling, and native HANA optimization for enterprise reporting and planning."},
+        {"title": "SAP Datasphere", "href": "sap-datasphere.html", "desc": "Unified data fabric connecting SAP and non-SAP sources — federated data access, replication services, and business semantics for cross-platform analytics."},
+        {"title": "SAP Business Data Cloud", "href": "sap-business-data-cloud.html", "desc": "SAP's managed data-as-a-service offering combining Datasphere with curated business content — pre-built data products and cross-enterprise analytics."},
+        {"title": "Azure Data Platform", "href": "azure-data-platform.html", "desc": "Azure Synapse Analytics, Data Factory, Databricks, and Azure Data Lake — enterprise-scale cloud analytics with native SAP integration and DQView quality governance."},
+        {"title": "AWS Data Platform", "href": "aws-data-platform.html", "desc": "Amazon Redshift, Glue, Lake Formation, EMR, and Athena — scalable data lake and warehouse architecture with Symphony-orchestrated pipelines and DQView validation."},
+        {"title": "GCP Data Platform", "href": "gcp-data-platform.html", "desc": "Google BigQuery, Dataflow, Dataproc, and Cloud Composer — serverless analytics at scale with DQView-governed data quality and Symphony-automated orchestration."},
+    ]
+
+    content = l1_landing("Data & Analytics", "Solutions", "Enterprise data platforms from the World's First Agentic System Integrator. SAP BW/4HANA, SAP Datasphere, SAP BDC, Azure, AWS, and GCP data platforms — unified with Symphony orchestration and DQView data quality.", "BCS delivers enterprise data platform solutions spanning SAP and hyperscaler ecosystems. Whether your data strategy runs on SAP BW/4HANA and Datasphere, Azure Synapse and Databricks, AWS Redshift and Lake Formation, or Google BigQuery — we architect, implement, and operate data platforms that power your analytics and AI initiatives. DQView ensures data quality at every layer. Symphony orchestrates cross-platform data flows. The result: trusted data, accessible everywhere.", data_analytics_solutions, related_platforms=["DQView", "Symphony"])
+    html = page_template("Data & Analytics Solutions", "Enterprise data platform solutions — SAP BW/4HANA, Datasphere, BDC, Azure Synapse, AWS Redshift, GCP BigQuery by BCS.", "SAP BW, SAP Datasphere, SAP BDC, Azure Synapse, AWS Redshift, GCP BigQuery, data platform, data analytics, enterprise data", [("Solutions", "../index.html"), ("Data & Analytics", None)], content, canonical_path="solutions/data-analytics/index.html")
+    write_page(f"{ROOT}/solutions/data-analytics/index.html", html)
+
+    data_analytics_details = [
+        ("SAP BW/4HANA", "Next-generation SAP data warehousing built natively on SAP HANA — simplified data modeling, real-time analytics, mixed workloads, and Symphony-orchestrated data pipeline management for enterprise reporting.",
+         [{"title": "BW/4HANA Implementation", "desc": "Greenfield SAP BW/4HANA implementation with optimized data models, LSA++ architecture, and DQView-validated data loading from day one."},
+          {"title": "BW to BW/4HANA Migration", "desc": "Symphony-orchestrated migration from legacy BW to BW/4HANA — automated object conversion, DQView data validation at every stage, and minimal business disruption."},
+          {"title": "Composite Provider & Open ODS", "desc": "Modern data modeling with Composite Providers, Open ODS Views, and Advanced DSOs — optimized for mixed OLAP/OLTP workloads on HANA."},
+          {"title": "BW/4HANA & Datasphere Integration", "desc": "Seamless integration between BW/4HANA and SAP Datasphere — exposing BW models as Datasphere assets for cross-platform federation and analytics."}],
+         "SAP BW/4HANA, BW migration, SAP data warehouse, HANA analytics, BW/4HANA implementation, agentic system integrator"),
+        ("SAP Datasphere", "SAP's unified data fabric for federated data access across SAP and non-SAP landscapes — data replication, federation, transformation, and business semantics with DQView-governed quality.",
+         [{"title": "Datasphere Implementation", "desc": "End-to-end SAP Datasphere setup — spaces, connections, data builders, and business layer configuration with DQView quality governance embedded from the start."},
+          {"title": "Data Federation & Replication", "desc": "Connect SAP S/4HANA, BW/4HANA, HANA Cloud, and third-party sources via federation and replication — real-time and scheduled data access without data duplication."},
+          {"title": "Business Semantics & Modeling", "desc": "Business layer modeling with analytical datasets, dimensions, and fact models — creating governed, reusable data products for self-service analytics consumption."},
+          {"title": "Datasphere & Hyperscaler Integration", "desc": "Connect Datasphere to Azure, AWS, and GCP data lakes — enabling cross-cloud analytics while maintaining SAP business context and DQView quality standards."}],
+         "SAP Datasphere, data federation, data fabric, SAP analytics, data replication, business semantics, agentic system integrator"),
+        ("SAP Business Data Cloud", "SAP's managed data-as-a-service solution combining Datasphere with curated SAP business content — pre-built data products, cross-enterprise analytics, and accelerated time-to-insight.",
+         [{"title": "BDC Setup & Configuration", "desc": "SAP Business Data Cloud provisioning with pre-configured business content packages, data product catalog setup, and DQView quality monitoring."},
+          {"title": "Business Content Activation", "desc": "Activate and customize SAP-curated business content for finance, supply chain, procurement, and HR — pre-built data models ready for analytics consumption."},
+          {"title": "Cross-Enterprise Data Products", "desc": "Build and share governed data products across business units — standardized KPIs, shared dimensions, and consistent business definitions across the enterprise."},
+          {"title": "BDC & Third-Party Integration", "desc": "Extend BDC with non-SAP data from cloud platforms, CRM, and operational systems — creating a complete enterprise data mesh with DQView quality governance."}],
+         "SAP Business Data Cloud, SAP BDC, data products, business content, managed data service, agentic system integrator"),
+        ("Azure Data Platform", "Enterprise data analytics on Microsoft Azure — Synapse Analytics, Data Factory, Databricks, and Azure Data Lake with Symphony-orchestrated pipelines and DQView-governed data quality.",
+         [{"title": "Azure Synapse Analytics", "desc": "Unified analytics workspace combining data warehousing, big data, and data integration — serverless and dedicated query pools with DQView quality monitoring."},
+          {"title": "Azure Data Factory", "desc": "Symphony-orchestrated data integration and ETL/ELT pipelines — connecting SAP, Salesforce, and 90+ data sources with DQView quality gates at every stage."},
+          {"title": "Azure Databricks", "desc": "Lakehouse architecture on Azure Databricks — data engineering, ML model training, and real-time analytics with DQView-validated data feeding trusted AI workloads."},
+          {"title": "Azure Data Lake & Purview", "desc": "Scalable data lake on Azure Data Lake Storage Gen2 with Microsoft Purview data governance — cataloging, classification, and access policies across the data estate."}],
+         "Azure Synapse, Azure Data Factory, Databricks, Azure Data Lake, cloud analytics, Microsoft data platform, agentic system integrator"),
+        ("AWS Data Platform", "Scalable data analytics on Amazon Web Services — Redshift, Glue, Lake Formation, and EMR with Symphony-orchestrated data workflows and DQView-powered quality validation.",
+         [{"title": "Amazon Redshift", "desc": "Cloud data warehouse deployment with Redshift Serverless and provisioned clusters — optimized for SAP data analytics with DQView-validated loading and query performance tuning."},
+          {"title": "AWS Glue & Lake Formation", "desc": "Serverless ETL with AWS Glue and governed data lake on Lake Formation — Symphony-orchestrated crawlers, jobs, and security policies with DQView quality profiling."},
+          {"title": "Amazon EMR & Athena", "desc": "Big data processing with EMR (Spark, Hive, Presto) and serverless querying with Athena — cost-effective analytics on data lakes with DQView-governed data quality."},
+          {"title": "AWS Data Integration", "desc": "Connect SAP, Salesforce, and enterprise systems to AWS data platforms — Symphony-orchestrated real-time and batch ingestion with DQView validation at source and target."}],
+         "AWS Redshift, AWS Glue, Lake Formation, Amazon EMR, cloud data warehouse, AWS analytics, agentic system integrator"),
+        ("GCP Data Platform", "Enterprise analytics on Google Cloud — BigQuery, Dataflow, Dataproc, and Cloud Composer with Symphony-automated orchestration and DQView-governed data quality at scale.",
+         [{"title": "Google BigQuery", "desc": "Serverless enterprise data warehouse — multi-petabyte analytics with BigQuery ML, BI Engine, and DQView-validated data quality for trusted business intelligence."},
+          {"title": "Dataflow & Dataproc", "desc": "Stream and batch data processing with Dataflow (Apache Beam) and Dataproc (Spark/Hadoop) — Symphony-orchestrated pipelines with DQView quality checkpoints."},
+          {"title": "Cloud Composer", "desc": "Managed Apache Airflow for workflow orchestration — Symphony-integrated DAG management, monitoring, and automated pipeline recovery across GCP services."},
+          {"title": "GCP Data Integration", "desc": "Connect SAP and enterprise systems to GCP — Datastream for CDC, Data Fusion for visual ETL, and BigQuery connectors with DQView quality governance throughout."}],
+         "GCP BigQuery, Dataflow, Dataproc, Cloud Composer, Google Cloud analytics, serverless data warehouse, agentic system integrator"),
+    ]
+
+    for item in data_analytics_details:
+        slug = slugify(item[0])
+        content = detail_page(item[0], "Data & Analytics", item[1], item[2])
+        html = page_template(item[0], item[1][:160], item[3], [("Solutions", "../index.html"), ("Data & Analytics", "index.html"), (item[0], None)], content, canonical_path=f"solutions/data-analytics/{slug}.html")
+        write_page(f"{ROOT}/solutions/data-analytics/{slug}.html", html)
+
+
     # --- 4. SERVICES PAGES ---
 
     # SAP Services

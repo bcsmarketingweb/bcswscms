@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Great Place to Work | Business Core Solutions</title>
+  <meta name="description" content="Business Core Solutions is Great Place to Work certified. Discover our culture of collaboration, employee empowerment, work-life balance, and diversity.">
+
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css?v=3">
+  <!-- Calendly popup widget -->
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+
+  <style>
+    .gptw-hero {
+      padding: clamp(6rem, 10vw, 10rem) 0 clamp(3rem, 6vw, 5rem);
+      text-align: center;
+    }
+    .gptw-hero .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 0.5rem 1.25rem;
+      background: rgba(var(--accent-rgb), 0.08);
+      border: 1px solid rgba(var(--accent-rgb), 0.2);
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .gptw-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .gptw-hero .hero-sub {
+      font-size: clamp(1rem, 1.2vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 0 auto 3rem;
+      line-height: 1.7;
+    }
+
+    /* Badges */
+    .gptw-badges {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+    .gptw-badge-img {
+      width: 180px;
+      height: auto;
+      filter: drop-shadow(0 8px 32px rgba(var(--accent-rgb), 0.15));
+      transition: transform 0.3s ease;
+    }
+    .gptw-badge-img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Values grid */
+    .gptw-values {
+      padding: var(--section-padding) 0;
+    }
+    .gptw-values .section-title {
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+    .gptw-values .section-subtitle {
+      text-align: center;
+      margin: 0 auto 3rem;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .value-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+    .value-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.2);
+      transform: translateY(-3px);
+    }
+    .value-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(var(--accent-rgb), 0.08);
+      border-radius: var(--radius-md);
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+      font-size: 1.5rem;
+    }
+    .value-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .value-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* Impact section */
+    .gptw-impact {
+      padding: var(--section-padding) 0;
+      background: var(--bg-surface);
+    }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .impact-stat {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .impact-stat .stat-value {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .impact-stat .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* CTA */
+    .gptw-cta {
+      padding: var(--section-padding) 0;
+      text-align: center;
+    }
+    .gptw-cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .gptw-cta p {
+      color: var(--text-secondary);
+      max-width: 550px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .gptw-badges { gap: 1.5rem; }
+      .gptw-badge-img { width: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <header class="nav-header" id="navbar">
+    <nav class="nav-container">
+      <a href="../index.html" class="nav-logo">
+        <img src="../BCS Logo_White.png" alt="BCS Logo" style="height:32px;width:auto;">
+      </a>
+      <div class="lang-switcher">
+        <a href="../index.html" class="lang-link active">EN</a>
+        <a href="../de/index.html" class="lang-link">DE</a>
+        <a href="../nl/index.html" class="lang-link">NL</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#" onclick="Calendly.initPopupWidget({url:'https://calendly.com/symphonydemo/bcs'});return false;" class="btn btn-primary nav-cta">Book a Demo</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="gptw-hero">
+      <div class="container">
+        <div class="section-tag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Certified Great Place to Work
+        </div>
+        <h1>A <span class="gradient-text">Great Place</span> to Work</h1>
+        <p class="hero-sub">At Business Core Solutions, our people are our greatest asset. Certified as a Great Place to Work for 4 consecutive years, we are committed to creating a supportive, inclusive, and innovative workplace where every team member can thrive and make meaningful contributions.</p>
+
+        <div class="gptw-badges">
+          <img src="gptw-badge-2023-2024.png" alt="Great Place to Work Certified June 2023-2024" class="gptw-badge-img">
+          <img src="gptw-badge-2024-2025.png" alt="Great Place to Work Certified May 2024-2025" class="gptw-badge-img">
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY WE'RE A GREAT PLACE TO WORK -->
+    <section class="gptw-values">
+      <div class="container">
+        <h2 class="section-title">Why We're a <span class="gradient-text">Great Place</span> to Work</h2>
+        <p class="section-subtitle">Four pillars that define the BCS experience</p>
+        <div class="values-grid">
+          <div class="value-card fade-up">
+            <div class="value-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Culture of Collaboration</h3>
+            <p>We foster a team-oriented environment where ideas flow freely across all levels. Our open-door culture ensures that every voice is heard and every contribution valued, driving innovation through collective intelligence.</p>
+          </div>
+          <div class="value-card fade-up">
+            <div class="value-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3>Employee Empowerment</h3>
+            <p>We invest in continuous learning and professional growth. Through mentorship programs, certifications, and hands-on experience with cutting-edge technologies, we empower our people to reach their full potential.</p>
+          </div>
+          <div class="value-card fade-up">
+            <div class="value-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Work-Life Balance</h3>
+            <p>We believe that well-rested, balanced employees do their best work. Flexible work arrangements, remote options, and a focus on wellness ensure our team members can perform at their peak while enjoying life outside work.</p>
+          </div>
+          <div class="value-card fade-up">
+            <div class="value-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Diversity & Inclusion</h3>
+            <p>With a presence across 6 countries and a team of 480+ professionals from diverse backgrounds, we celebrate differences and build an environment where everyone belongs. Diverse perspectives fuel our innovation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section class="gptw-impact">
+      <div class="container" style="text-align:center">
+        <h2 class="section-title">Impact Beyond the <span class="gradient-text">Workplace</span></h2>
+        <p class="section-subtitle" style="margin-left:auto;margin-right:auto">Our GPTW certification demonstrates our dedication to valuing employees and inspiring them to make meaningful contributions &mdash; not just within BCS, but in communities around the world.</p>
+        <div class="impact-grid">
+          <div class="impact-stat fade-up">
+            <div class="stat-value">480+</div>
+            <div class="stat-label">Team Members Worldwide</div>
+          </div>
+          <div class="impact-stat fade-up">
+            <div class="stat-value">6</div>
+            <div class="stat-label">Countries</div>
+          </div>
+          <div class="impact-stat fade-up">
+            <div class="stat-value">4x</div>
+            <div class="stat-label">Consecutive Certifications</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="gptw-cta">
+      <div class="container">
+        <h2>Join Our <span class="gradient-text">Growing Team</span></h2>
+        <p>Be part of a certified Great Place to Work. Explore career opportunities at Business Core Solutions and help us shape the future of agentic enterprise operations.</p>
+        <a href="mailto:careers@businesscoresolutions.com" class="btn btn-primary btn-lg">
+          Get in Touch
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="../BCS Logo_White.png" alt="BCS Logo" class="footer-logo">
+          <p class="footer-tagline">The World's First Agentic System Integrator</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Business Core Solutions. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js?v=3"></script>
+</body>
+</html>

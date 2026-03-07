@@ -219,6 +219,9 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{css_path}">
   <link rel="stylesheet" href="{"../" * depth}css/pages.css">{extra_css_html}{jsonld_html}
+  <!-- Calendly popup widget -->
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 </head>
 <body>
   <header class="nav-header" id="navbar">
@@ -234,7 +237,7 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
         <li class="nav-item"><a href="{"../" * depth}insights/index.html" class="nav-link">{lbl_insights}</a></li>
         <li class="nav-item"><a href="{home_path}#about" class="nav-link">{lbl_about}</a></li>
       </ul>{lang_switcher}
-      <a href="{home_path}#cta" class="nav-cta">{lbl_book_demo}</a>
+      <a href="#" onclick="Calendly.initPopupWidget({{url:'https://calendly.com/symphonydemo/bcs'}});return false;" class="nav-cta">{lbl_book_demo}</a>
     </nav>
   </header>
 
@@ -250,7 +253,7 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
       <h2>{cta_title}</h2>
       <p>{cta_desc}</p>
       <div class="page-cta-buttons">
-        <a href="{home_path}#cta" class="btn-primary">{lbl_book_demo}</a>
+        <a href="#" onclick="Calendly.initPopupWidget({{url:'https://calendly.com/symphonydemo/bcs'}});return false;" class="btn-primary">{lbl_book_demo}</a>
         <a href="{home_path}" class="btn-secondary">{lbl_explore}</a>
       </div>
     </div>

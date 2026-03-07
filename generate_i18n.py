@@ -77,6 +77,9 @@ def generate_homepage(lang):
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="{css_path}">
+  <!-- Calendly popup widget -->
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 </head>
 <body>
 
@@ -198,7 +201,7 @@ def generate_homepage(lang):
       </ul>
 
       <div class="nav-actions">{lang_switcher}
-        <a href="#contact" class="btn btn-primary nav-cta">{t("nav_book_demo", lang)}</a>
+        <a href="#" onclick="Calendly.initPopupWidget({{url:'https://calendly.com/symphonydemo/bcs'}});return false;" class="btn btn-primary nav-cta">{t("nav_book_demo", lang)}</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -229,7 +232,7 @@ def generate_homepage(lang):
         </p>
         <p class="hero-definition fade-up">{t("hero_definition", lang)}</p>
         <div class="hero-ctas fade-up">
-          <a href="#contact" class="btn btn-primary btn-lg">
+          <a href="#" onclick="Calendly.initPopupWidget({{url:'https://calendly.com/symphonydemo/bcs'}});return false;" class="btn btn-primary btn-lg">
             {t("hero_btn_demo", lang)}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
@@ -820,7 +823,7 @@ def generate_homepage(lang):
           <h2 class="cta-title">{t("cta_title", lang)} <span class="gradient-text">{t("cta_title_gradient", lang)}</span></h2>
           <p class="cta-subtitle">{t("cta_subtitle", lang)}</p>
           <div class="cta-buttons">
-            <a href="mailto:contact@businesscoresolutions.com" class="btn btn-primary btn-lg">
+            <a href="#" onclick="Calendly.initPopupWidget({{url:'https://calendly.com/symphonydemo/bcs'}});return false;" class="btn btn-primary btn-lg">
               {t("cta_btn_demo", lang)}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>

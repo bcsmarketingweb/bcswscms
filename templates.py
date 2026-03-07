@@ -646,7 +646,7 @@ def job_detail_page(title, department, employment_type, experience_level,
           <h3>Apply for this Role</h3>
           <p class="form-subtitle">Fields marked with <span style="color:var(--accent);">*</span> are required</p>
 
-          <form name="job-application" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/careers/thank-you.html">
+          <form name="job-application" method="POST" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/careers/thank-you.html">
             <input type="hidden" name="form-name" value="job-application">
             <input type="hidden" name="job-title" value="{title}">
             <p style="display:none"><label>Don\'t fill this: <input name="bot-field"></label></p>
@@ -693,6 +693,7 @@ def job_detail_page(title, department, employment_type, experience_level,
               <textarea name="cover-note" rows="3" placeholder="Why are you interested in this role?"></textarea>
             </div>
 
+            <div data-netlify-recaptcha="true" style="margin-bottom:1rem;"></div>
             <button type="submit" class="btn-apply">Submit Application</button>
           </form>
         </div>

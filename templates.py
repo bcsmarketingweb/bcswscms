@@ -99,7 +99,7 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
     Returns:
         Complete HTML string.
     """
-    css_path = "../" * depth + "css/style.css?v=2"
+    css_path = "../" * depth + "css/style.css?v=3"
     home_path = "../" * depth + "index.html"
     logo_path = "../" * depth + "BCS Logo_White.png"
 

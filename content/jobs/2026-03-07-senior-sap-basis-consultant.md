@@ -1,15 +1,16 @@
 ---
-title: "Senior SAP Basis Consultant"
+title: Senior SAP Basis Consultant
 date: 2026-03-07
-department: "SAP Services"
-employment_type: "Full-Time"
-experience_level: "Senior"
-location: "Walldorf, Germany"
-work_model: "Hybrid"
-salary_range: "Competitive"
-valid_through: "2026-06-30"
-description: "Lead SAP Basis operations and Symphony-powered automation for enterprise clients across Europe."
-keywords: "sap basis, consultant, walldorf, symphony, automation"
+department: SAP Services
+employment_type: Full-Time
+experience_level: Senior
+location: Chennai, Tamilnadu, India
+work_model: Hybrid
+salary_range: Competitive
+valid_through: 2026-06-30
+description: Lead SAP Basis operations and Symphony-powered automation for
+  enterprise clients across Europe.
+keywords: sap basis, consultant, walldorf, symphony, automation
 draft: false
 ---
 

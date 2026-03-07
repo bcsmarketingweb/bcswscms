@@ -442,6 +442,10 @@ def generate():
 
     # SAP Services
     sap_svc = [
+        {"title": "BTP Custom App Development", "href": "btp-custom-app-development.html", "desc": "Design and build custom applications on SAP Business Technology Platform — side-by-side extensions, Fiori apps, and cloud-native microservices using CAP and RAP."},
+        {"title": "SAP Joule Enabling", "href": "sap-joule-enabling.html", "desc": "Activate and configure SAP's AI copilot Joule across your SAP landscape — S/4HANA, BTP, SuccessFactors — transforming how users interact with enterprise data."},
+        {"title": "Assessment Services", "href": "assessment-services.html", "desc": "RISE Assessment, Data Volume Assessment, and Discovery for Implementations — structured evaluations for SAP S/4HANA readiness and transformation planning."},
+        {"title": "SAP PO to CPI Migration", "href": "sap-po-to-cpi-migration.html", "desc": "End-to-end migration from SAP Process Orchestration to SAP Integration Suite — automated interface assessment, mapping conversion, and zero-disruption cutover."},
         {"title": "SAP Consulting", "href": "sap-consulting.html", "desc": "ASI-powered business process assessment, architecture blueprinting, and transformation roadmaps embedding Symphony orchestration from day one."},
         {"title": "SAP Implementation", "href": "sap-implementation.html", "desc": "Full lifecycle delivery with Symphony-orchestrated cutover, DQView-validated data migration, and Anugal-governed access from go-live."},
         {"title": "SAP Integration", "href": "sap-integration.html", "desc": "Symphony-orchestrated integration connecting SAP with Salesforce, OpenText, and any application — autonomous, self-healing connectivity."},
@@ -540,6 +544,30 @@ def generate():
           {"title": "Symphony Upgrade & Patching", "desc": "Autonomous security patches, support packs, and version upgrades with Symphony-orchestrated testing and rollback procedures."},
           {"title": "Continuous Autonomous Improvement", "desc": "Symphony-driven optimization reviews, process enhancements, and autonomous identification of new automation opportunities across 400+ use cases."}],
          "sap managed services, cloud erp managed support, agentic system integrator"),
+        ("BTP Custom App Development", "Design and build custom applications on SAP Business Technology Platform to extend your SAP landscape with side-by-side extensions, Fiori apps, and cloud-native microservices using the CAP and RAP programming models.",
+         [{"title": "Side-by-Side Extensions", "desc": "Build decoupled applications on BTP that extend S/4HANA functionality without modifying the core, ensuring clean upgrade paths and maintainability."},
+          {"title": "SAP Fiori Custom Apps", "desc": "Develop role-based, responsive Fiori applications with SAP UI5 that deliver a consistent user experience across devices and integrate seamlessly with backend SAP systems."},
+          {"title": "CAP & RAP Development", "desc": "Leverage the Cloud Application Programming model for BTP-based services and the RESTful ABAP Programming model for in-stack extensions to accelerate development with built-in best practices."},
+          {"title": "Cloud-Native Microservices", "desc": "Architect event-driven microservices on BTP using SAP Event Mesh, API Management, and the Kyma runtime to build scalable, loosely coupled solutions that integrate with SAP and third-party systems."}],
+         "sap btp development, fiori custom apps, cap model, rap development, sap cloud platform"),
+        ("SAP Joule Enabling", "Activate and configure SAP's generative AI copilot Joule across your SAP landscape to deliver intelligent assistance in S/4HANA, BTP, SuccessFactors, and other SAP solutions — transforming how users interact with enterprise data and processes.",
+         [{"title": "Use Case Identification & Prioritization", "desc": "Assess your business processes to identify high-value scenarios where Joule delivers measurable productivity gains — from financial posting assistance to HR self-service and procurement workflows."},
+          {"title": "Technical Configuration & Activation", "desc": "Configure Joule across your SAP environment including AI Core provisioning, service entitlements, role assignments, and data access controls to ensure a secure and compliant rollout."},
+          {"title": "Cross-Solution Integration", "desc": "Enable Joule's embedded capabilities across S/4HANA Cloud, SuccessFactors, Ariba, and BTP applications so users get contextual AI assistance natively within each solution."},
+          {"title": "User Adoption & Change Management", "desc": "Drive meaningful adoption through targeted training, prompt engineering guidance, and feedback loops that help users move from basic queries to advanced natural-language interactions with enterprise data."}],
+         "sap joule, sap ai copilot, joule enabling, sap generative ai, joule configuration"),
+        ("Assessment Services", "Reduce risk and accelerate decision-making with structured assessments that evaluate your readiness for SAP RISE, analyze data volumes ahead of S/4HANA migration, and define scope and roadmaps for new SAP implementations.",
+         [{"title": "RISE Readiness Assessment", "desc": "Evaluate your current SAP landscape, licensing, infrastructure, and business processes against SAP RISE with S/4HANA Cloud requirements to produce a clear readiness scorecard and transition roadmap."},
+          {"title": "Data Volume Assessment", "desc": "Analyze your existing ECC or S/4HANA data volumes, growth patterns, and archiving opportunities to right-size your migration scope, reduce conversion timelines, and optimize storage costs."},
+          {"title": "Discovery for Implementations", "desc": "Conduct structured discovery workshops that capture business requirements, map current-state processes, identify gaps, and deliver a defined scope, effort estimate, and implementation roadmap for new SAP deployments."},
+          {"title": "Executive Reporting & Roadmaps", "desc": "Deliver clear, stakeholder-ready deliverables for each assessment including findings reports, risk registers, cost-benefit analyses, and phased roadmaps that support informed investment decisions."}],
+         "sap rise assessment, data volume assessment, s4hana readiness, sap discovery workshop, implementation assessment"),
+        ("SAP PO to CPI Migration", "Migrate your integration landscape from SAP Process Orchestration to SAP Integration Suite and Cloud Platform Integration with a structured approach that minimizes disruption and preserves your existing interface logic and mappings.",
+         [{"title": "Interface Inventory & Analysis", "desc": "Catalog all existing PO/PI interfaces, sender-receiver channels, mappings, and adapters to establish a complete migration scope with complexity classification and prioritization."},
+          {"title": "Automated Migration Tooling", "desc": "Leverage SAP's Migration Assessment and Migration Tooling within Integration Suite to auto-convert compatible ICOs to integration flows, significantly reducing manual rebuild effort."},
+          {"title": "Custom Mapping & Adapter Remediation", "desc": "Address interfaces that cannot be auto-migrated by redesigning custom function mappings, Java/XSLT transformations, and adapter configurations to align with CPI's cloud-native integration patterns."},
+          {"title": "Parallel Run & Cutover", "desc": "Execute parallel run testing across migrated interfaces to validate message processing, payload integrity, and error handling before orchestrating a phased cutover from PO to CPI with rollback safeguards."}],
+         "sap po migration, cpi migration, sap process orchestration, sap integration suite, po to cpi"),
     ]
 
     for item in sap_svc_details:

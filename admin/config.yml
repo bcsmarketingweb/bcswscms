@@ -414,6 +414,112 @@ collections:
         name: "body"
         widget: "markdown"
 
+  - name: "jobs"
+    label: "Job Postings"
+    folder: "content/jobs"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "md"
+    format: "yaml-frontmatter"
+    editor:
+      preview: false
+    fields:
+      - label: "Job Title"
+        name: "title"
+        widget: "string"
+        pattern:
+          - ".{10,100}"
+          - "Title must be between 10 and 100 characters"
+
+      - label: "Date Posted"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+
+      - label: "Department"
+        name: "department"
+        widget: "select"
+        options:
+          - "SAP Services"
+          - "Salesforce Services"
+          - "OpenText Services"
+          - "Cloud & Infrastructure"
+          - "Data Practice"
+          - "Agentic AI"
+          - "Engineering"
+          - "Corporate"
+
+      - label: "Employment Type"
+        name: "employment_type"
+        widget: "select"
+        options:
+          - "Full-Time"
+          - "Part-Time"
+          - "Contract"
+          - "Internship"
+
+      - label: "Experience Level"
+        name: "experience_level"
+        widget: "select"
+        options:
+          - "Junior"
+          - "Mid-Level"
+          - "Senior"
+          - "Lead"
+
+      - label: "Location"
+        name: "location"
+        widget: "string"
+        hint: "City, Country (e.g. Walldorf, Germany) or Remote"
+
+      - label: "Work Model"
+        name: "work_model"
+        widget: "select"
+        options:
+          - "Remote"
+          - "Hybrid"
+          - "On-Site"
+
+      - label: "Salary Range"
+        name: "salary_range"
+        widget: "string"
+        required: false
+        hint: "e.g. Competitive, or a range like $120K-$160K"
+
+      - label: "Valid Through"
+        name: "valid_through"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        hint: "Posting expiry date"
+
+      - label: "Description"
+        name: "description"
+        widget: "text"
+        pattern:
+          - ".{50,160}"
+          - "Description must be between 50 and 160 characters for SEO"
+        hint: "SEO meta description. Keep between 50-160 characters."
+
+      - label: "Keywords"
+        name: "keywords"
+        widget: "string"
+        required: false
+        hint: "Comma-separated keywords for SEO"
+
+      - label: "Draft"
+        name: "draft"
+        widget: "boolean"
+        default: true
+
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+        hint: "Use ## headings for sections: About the Role, Responsibilities, Qualifications, Why Join BCS"
+
   - name: "settings"
     label: "Settings"
     files:

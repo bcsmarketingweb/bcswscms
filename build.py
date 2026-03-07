@@ -43,6 +43,8 @@ from templates import (
     blog_post_page,
     content_detail_page,
     insights_listing,
+    job_detail_page,
+    careers_listing,
     write_page,
     generate_sitemap,
     SITE_URL,
@@ -456,6 +458,170 @@ def build_newsroom():
 
 
 # ---------------------------------------------------------------------------
+# Jobs / Careers builder
+# ---------------------------------------------------------------------------
+
+EMPLOYMENT_TYPE_MAP = {
+    "Full-Time": "FULL_TIME",
+    "Part-Time": "PART_TIME",
+    "Contract": "CONTRACTOR",
+    "Internship": "INTERN",
+    "Temporary": "TEMPORARY",
+}
+
+def build_jobs():
+    """Read Markdown job postings from content/jobs/ and generate HTML pages.
+
+    Returns:
+        List of job data dicts.
+    """
+    jobs_dir = os.path.join(ROOT, "content", "jobs")
+    if not os.path.isdir(jobs_dir):
+        print("  No jobs content directory found, skipping jobs.")
+        return []
+
+    md_files = sorted(glob.glob(os.path.join(jobs_dir, "*.md")), reverse=True)
+    if not md_files:
+        print("  No Markdown files found in content/jobs/, skipping jobs.")
+        return []
+
+    jobs = []
+    md_extensions = ["extra", "codehilite", "toc", "tables", "smarty"]
+
+    for md_file in md_files:
+        try:
+            post = frontmatter.load(md_file)
+        except Exception as exc:
+            print(f"  WARNING: Could not parse {md_file}: {exc}")
+            continue
+
+        if post.get("draft", False):
+            print(f"  Skipping draft: {os.path.basename(md_file)}")
+            continue
+
+        html_content = md.markdown(post.content, extensions=md_extensions)
+
+        basename = os.path.splitext(os.path.basename(md_file))[0]
+        parts = basename.split("-", 3)
+        if len(parts) > 3 and parts[0].isdigit():
+            url_slug = parts[3]
+        else:
+            url_slug = basename
+
+        job_data = {
+            "title": post.get("title", url_slug.replace("-", " ").title()),
+            "date": _parse_date(post.get("date", datetime.date.today())),
+            "department": post.get("department", "General"),
+            "employment_type": post.get("employment_type", "Full-Time"),
+            "experience_level": post.get("experience_level", "Mid-Level"),
+            "location": post.get("location", "Remote"),
+            "work_model": post.get("work_model", "Remote"),
+            "salary_range": post.get("salary_range", ""),
+            "valid_through": str(post.get("valid_through", "")),
+            "description": post.get("description", ""),
+            "keywords": post.get("keywords", ""),
+            "slug": url_slug,
+            "html_content": html_content,
+        }
+        jobs.append(job_data)
+
+    print(f"\n--- Building {len(jobs)} job postings ---")
+
+    out_dir = os.path.join(ROOT, "careers", "jobs")
+    os.makedirs(out_dir, exist_ok=True)
+
+    # Generate individual job detail pages
+    for job in jobs:
+        output_path = f"careers/jobs/{job['slug']}.html"
+
+        detail_html = job_detail_page(
+            title=job["title"],
+            department=job["department"],
+            employment_type=job["employment_type"],
+            experience_level=job["experience_level"],
+            location=job["location"],
+            work_model=job["work_model"],
+            salary_range=job["salary_range"],
+            body_html=job["html_content"],
+        )
+
+        # Schema.org JobPosting JSON-LD
+        schema_employment = EMPLOYMENT_TYPE_MAP.get(job["employment_type"], "FULL_TIME")
+        job_jsonld = json.dumps({
+            "@context": "https://schema.org",
+            "@type": "JobPosting",
+            "title": job["title"],
+            "description": job["description"],
+            "datePosted": str(job["date"]),
+            "validThrough": job["valid_through"] if job["valid_through"] else None,
+            "employmentType": schema_employment,
+            "jobLocation": {
+                "@type": "Place",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": job["location"],
+                },
+            },
+            "hiringOrganization": {
+                "@type": "Organization",
+                "name": "Business Core Solutions",
+                "sameAs": SITE_URL,
+                "logo": f"{SITE_URL}/BCS Logo_White.png",
+            },
+        }, indent=2)
+
+        html = page_template(
+            job["title"],
+            job["description"],
+            job["keywords"],
+            [("Careers", "../index.html"), (job["title"], None)],
+            detail_html,
+            depth=2,
+            canonical_path=output_path,
+            json_ld=job_jsonld,
+            extra_css=["careers.css"],
+        )
+        write_page(os.path.join(ROOT, output_path), html)
+
+    # Generate careers listing page
+    listing_html_content = careers_listing(jobs, depth=0)
+
+    listing_html = page_template(
+        "Careers",
+        "Join Business Core Solutions — explore open positions across SAP, Salesforce, Cloud, Data, and Agentic AI.",
+        "bcs careers, jobs, hiring, sap jobs, salesforce jobs",
+        [("Careers", None)],
+        listing_html_content,
+        depth=1,
+        canonical_path="careers/index.html",
+        extra_css=["careers.css"],
+    )
+    write_page(os.path.join(ROOT, "careers", "index.html"), listing_html)
+
+    # Generate thank-you page
+    thankyou_html = page_template(
+        "Application Submitted",
+        "Thank you for applying to Business Core Solutions.",
+        "application, thank you",
+        [("Careers", "index.html"), ("Thank You", None)],
+        '''<section style="padding:clamp(8rem,12vw,12rem) 0;text-align:center;">
+    <div class="container">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2" style="margin:0 auto 1.5rem;display:block;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <h1 style="font-family:var(--font-display);font-size:2.5rem;margin-bottom:1rem;">Application Received</h1>
+      <p style="color:var(--text-secondary);max-width:500px;margin:0 auto 2rem;line-height:1.7;">Thank you for your interest in joining BCS. Our talent team will review your application and get back to you shortly.</p>
+      <a href="index.html" class="btn btn-primary">View More Positions</a>
+    </div>
+  </section>''',
+        depth=1,
+        canonical_path="careers/thank-you.html",
+        extra_css=["careers.css"],
+    )
+    write_page(os.path.join(ROOT, "careers", "thank-you.html"), thankyou_html)
+
+    return jobs
+
+
+# ---------------------------------------------------------------------------
 # Main entry point
 # ---------------------------------------------------------------------------
 
@@ -470,6 +636,7 @@ def main():
     webinars = build_webinars()
     stories = build_success_stories()
     news = build_newsroom()
+    jobs = build_jobs()
 
     # 2. Run existing page generators
     print("\n--- Generating solutions & insights pages ---")
@@ -512,7 +679,8 @@ def main():
     print(f"\n{'=' * 50}")
     print(f"  Build complete! {total_html} HTML pages total.")
     print(f"  {len(posts)} blog posts, {len(events)} events, {len(webinars)} webinars,")
-    print(f"  {len(stories)} success stories, {len(news)} newsroom items generated.")
+    print(f"  {len(stories)} success stories, {len(news)} newsroom items,")
+    print(f"  {len(jobs)} job postings generated.")
     print(f"{'=' * 50}")
 
 

@@ -579,6 +579,261 @@ def write_page(path, html):
 # SEO / Sitemap
 # ---------------------------------------------------------------------------
 
+def job_detail_page(title, department, employment_type, experience_level,
+                    location, work_model, salary_range, body_html):
+    """Generate HTML content for a single job posting detail page.
+
+    Returns an HTML fragment to be wrapped by page_template().
+    """
+    # Badge helpers
+    badges_html = f'''
+    <div class="job-meta-badges">
+      <span class="job-meta-badge primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        {department}
+      </span>
+      <span class="job-meta-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        {location}
+      </span>
+      <span class="job-meta-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        {employment_type}
+      </span>
+      <span class="job-meta-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        {experience_level}
+      </span>
+      <span class="job-meta-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        {work_model}
+      </span>
+    </div>'''
+
+    salary_html = ""
+    if salary_range:
+        salary_html = f'<p style="color:var(--accent);font-weight:600;font-size:1.1rem;margin-bottom:1.5rem;">{salary_range}</p>'
+
+    escaped_title = title.replace("'", "\\'")
+
+    return f'''
+  <section class="job-header">
+    <div class="container">
+      <h1>{title}</h1>
+      {badges_html}
+      {salary_html}
+    </div>
+  </section>
+
+  <section class="job-content">
+    <div class="container" style="display:grid;grid-template-columns:1fr 380px;gap:3rem;">
+      <div class="job-body">
+        {body_html}
+
+        <div class="job-share">
+          <span>Share:</span>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=" target="_blank" rel="noopener" aria-label="Share on LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=" target="_blank" rel="noopener" aria-label="Share on Twitter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="apply-sidebar">
+        <div class="apply-form-card" id="applyForm">
+          <h3>Apply for this Role</h3>
+          <p class="form-subtitle">Fields marked with <span style="color:var(--accent);">*</span> are required</p>
+
+          <form name="job-application" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/careers/thank-you.html">
+            <input type="hidden" name="form-name" value="job-application">
+            <input type="hidden" name="job-title" value="{title}">
+            <p style="display:none"><label>Don\'t fill this: <input name="bot-field"></label></p>
+
+            <div class="form-group">
+              <label>Full Name <span class="required">*</span></label>
+              <input type="text" name="full-name" required placeholder="Your full name">
+            </div>
+
+            <div class="form-group">
+              <label>Email <span class="required">*</span></label>
+              <input type="email" name="email" required placeholder="your@email.com">
+            </div>
+
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" name="phone" placeholder="+1 (555) 000-0000">
+            </div>
+
+            <div class="form-group">
+              <label>LinkedIn Profile <span class="required">*</span></label>
+              <input type="url" name="linkedin" required placeholder="https://linkedin.com/in/yourprofile">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Current CTC <span class="required">*</span></label>
+                <input type="text" name="current-ctc" required placeholder="e.g. 12 LPA">
+              </div>
+              <div class="form-group">
+                <label>Expected CTC <span class="required">*</span></label>
+                <input type="text" name="expected-ctc" required placeholder="e.g. 18 LPA">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Resume / CV <span class="required">*</span></label>
+              <input type="file" name="resume" required accept=".pdf,.doc,.docx">
+              <p class="file-hint">PDF, DOC, or DOCX (max 10 MB)</p>
+            </div>
+
+            <div class="form-group">
+              <label>Cover Note</label>
+              <textarea name="cover-note" rows="3" placeholder="Why are you interested in this role?"></textarea>
+            </div>
+
+            <button type="submit" class="btn-apply">Submit Application</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>'''
+
+
+def careers_listing(jobs, depth=0):
+    """Generate HTML for the careers listing page with filter controls.
+
+    Args:
+        jobs: List of job dicts with keys: title, slug, department, location,
+              employment_type, experience_level, work_model, description.
+        depth: Directory nesting for relative paths.
+
+    Returns:
+        HTML string for the page content.
+    """
+    # Collect unique filter values
+    departments = sorted(set(j["department"] for j in jobs))
+    locations = sorted(set(j["location"] for j in jobs))
+    types = sorted(set(j["employment_type"] for j in jobs))
+    models = sorted(set(j["work_model"] for j in jobs))
+
+    dept_opts = "".join(f'<option value="{d}">{d}</option>' for d in departments)
+    loc_opts = "".join(f'<option value="{l}">{l}</option>' for l in locations)
+    type_opts = "".join(f'<option value="{t}">{t}</option>' for t in types)
+    model_opts = "".join(f'<option value="{m}">{m}</option>' for m in models)
+
+    # Build job cards
+    cards = []
+    for j in jobs:
+        cards.append(f'''
+      <a href="jobs/{j['slug']}.html" class="job-card"
+         data-dept="{j['department']}" data-loc="{j['location']}"
+         data-type="{j['employment_type']}" data-model="{j['work_model']}">
+        <h3 class="job-card-title">{j['title']}</h3>
+        <div class="job-card-meta">
+          <span class="job-tag dept">{j['department']}</span>
+          <span class="job-tag location-tag">{j['location']}</span>
+          <span class="job-tag">{j['employment_type']}</span>
+          <span class="job-tag">{j['work_model']}</span>
+        </div>
+        <p class="job-card-desc">{j['description']}</p>
+        <span class="job-card-cta">View Position <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>''')
+
+    cards_html = "\n".join(cards)
+
+    return f'''
+  <section class="careers-hero">
+    <div class="container">
+      <div class="section-tag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Careers at BCS
+      </div>
+      <h1>Join the <span class="gradient-text">Agentic Revolution</span></h1>
+      <p class="hero-sub">Build the platforms that are redefining enterprise operations. Work alongside 480+ professionals across 6 countries, shaping the future as the world\'s first Agentic System Integrator.</p>
+      <div class="careers-stats">
+        <div class="careers-stat"><div class="stat-val">480+</div><div class="stat-lbl">Team Members</div></div>
+        <div class="careers-stat"><div class="stat-val">6</div><div class="stat-lbl">Countries</div></div>
+        <div class="careers-stat"><div class="stat-val">4x</div><div class="stat-lbl">GPTW Certified</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:0 0 var(--section-padding);">
+    <div class="container">
+      <div class="filter-bar" id="filterBar">
+        <select id="filterDept" aria-label="Filter by department">
+          <option value="">All Departments</option>
+          {dept_opts}
+        </select>
+        <select id="filterLoc" aria-label="Filter by location">
+          <option value="">All Locations</option>
+          {loc_opts}
+        </select>
+        <select id="filterType" aria-label="Filter by employment type">
+          <option value="">All Types</option>
+          {type_opts}
+        </select>
+        <select id="filterModel" aria-label="Filter by work model">
+          <option value="">All Work Models</option>
+          {model_opts}
+        </select>
+      </div>
+
+      <p class="filter-count"><strong id="jobCount">{len(jobs)}</strong> open position{"s" if len(jobs) != 1 else ""}</p>
+
+      <div class="jobs-grid" id="jobsGrid">
+        {cards_html}
+      </div>
+
+      <div class="jobs-empty" id="jobsEmpty">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto 1rem;display:block;color:var(--text-tertiary)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <p>No positions match your filters. Try adjusting your criteria.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  (function() {{
+    const grid = document.getElementById('jobsGrid');
+    const cards = Array.from(grid.querySelectorAll('.job-card'));
+    const countEl = document.getElementById('jobCount');
+    const emptyEl = document.getElementById('jobsEmpty');
+    const filters = {{
+      dept: document.getElementById('filterDept'),
+      loc: document.getElementById('filterLoc'),
+      type: document.getElementById('filterType'),
+      model: document.getElementById('filterModel'),
+    }};
+
+    function applyFilters() {{
+      const d = filters.dept.value;
+      const l = filters.loc.value;
+      const t = filters.type.value;
+      const m = filters.model.value;
+      let count = 0;
+
+      cards.forEach(function(card) {{
+        const show = (!d || card.dataset.dept === d)
+          && (!l || card.dataset.loc === l)
+          && (!t || card.dataset.type === t)
+          && (!m || card.dataset.model === m);
+        card.style.display = show ? '' : 'none';
+        if (show) count++;
+      }});
+
+      countEl.textContent = count;
+      emptyEl.classList.toggle('visible', count === 0);
+    }}
+
+    Object.values(filters).forEach(function(sel) {{
+      sel.addEventListener('change', applyFilters);
+    }});
+  }})();
+  </script>'''
+
+
 def generate_sitemap(root_dir, site_url):
     """Walk root_dir for HTML files and generate sitemap.xml.
 

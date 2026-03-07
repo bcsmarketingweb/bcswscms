@@ -285,6 +285,9 @@
 }
 
 .insight-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin-bottom: 1rem;
 }
 
@@ -298,6 +301,21 @@
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: 100px;
   color: var(--accent);
+}
+
+.insight-date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted, rgba(255,255,255,0.45));
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.event-meta {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+  line-height: 1.5;
 }
 
 .insight-card h3 {

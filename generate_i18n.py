@@ -686,6 +686,14 @@ def generate_homepage(lang):
             <h3><a href="{sol_base}/data-practice/index.html" style="color:inherit;text-decoration:none;">{t("svc_dp_title", lang)}</a></h3>
             <p>{t("svc_dp_subtitle", lang)[:150]}</p>
           </div>
+
+          <div class="service-card fade-up">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3>{t("svc_ams_title", lang)}</h3>
+            <p>{t("svc_ams_desc", lang)}</p>
+          </div>
         </div>
       </div>
     </section>

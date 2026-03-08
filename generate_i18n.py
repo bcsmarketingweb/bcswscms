@@ -556,10 +556,10 @@ def generate_homepage(lang):
           <!-- deKorvai Card -->
           <article class="bento-card bento-medium dekorvai-card fade-up" id="dekorvai">
             <div class="bento-card-header">
-              <a href="https://www.dekorvai.com" target="_blank" rel="noopener" class="platform-badge dekorvai-badge" style="color:inherit;text-decoration:none;">
+              <div class="platform-badge dekorvai-badge">
                 <img src="../dekorvai.png" alt="deKorvai" class="platform-logo" style="height:34px;width:auto;">
-                deKorvai <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.5;vertical-align:middle;margin-left:2px;"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
-              </a>
+                deKorvai
+              </div>
             </div>
             <h3 class="bento-title">{t("dekorvai_title", lang)}</h3>
             <p class="bento-desc">{t("dekorvai_desc", lang)}</p>
@@ -589,6 +589,7 @@ def generate_homepage(lang):
               <span class="feature-tag">ETL Pipeline</span>
               <span class="feature-tag">Real-Time Scorecards</span>
             </div>
+            <a href="https://www.dekorvai.com" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:1.5rem;">{"Mehr über deKorvai erfahren" if lang == "de" else "Meer over deKorvai" if lang == "nl" else "Learn More about deKorvai"} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
             <div class="bento-glow dekorvai-glow"></div>
           </article>
         </div>

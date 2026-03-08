@@ -195,9 +195,9 @@ def build_blogs():
             og_type="article",
             og_image=post["featured_image"] or None,
             article_meta={
-                "date": str(post["date"]),
+                "published_time": str(post["date"]),
                 "author": post["author"],
-                "tags": [post["type"]],
+                "section": post["type"],
             },
             json_ld=article_jsonld,
             extra_css=["blog.css"],

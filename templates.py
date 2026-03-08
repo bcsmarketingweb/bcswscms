@@ -21,6 +21,9 @@ except ImportError:
 # ---------------------------------------------------------------------------
 
 SITE_URL = "https://www.businesscoresolutions.com"
+OG_DEFAULT_IMAGE = f"{SITE_URL}/images/og-default.png"
+
+LOCALE_MAP = {"en": "en_US", "de": "de_DE", "nl": "nl_NL"}
 
 
 # ---------------------------------------------------------------------------
@@ -44,11 +47,37 @@ def slugify(text):
     )
 
 
-def generate_breadcrumb_jsonld(breadcrumbs):
+def truncate_description(text, max_len=160):
+    """Truncate text at a word boundary, not mid-word."""
+    if len(text) <= max_len:
+        return text
+    truncated = text[:max_len]
+    last_space = truncated.rfind(" ")
+    if last_space > max_len * 0.6:
+        truncated = truncated[:last_space]
+    return truncated.rstrip(".,;:- ")
+
+
+def _resolve_breadcrumb_url(href, canonical_path):
+    """Convert a relative breadcrumb href to an absolute URL."""
+    if not href:
+        return None
+    if href.startswith("http"):
+        return href
+    if canonical_path:
+        from posixpath import normpath, dirname
+        base = dirname(canonical_path)
+        resolved = normpath(base + "/" + href)
+        return f"{SITE_URL}/{resolved}"
+    return f"{SITE_URL}/{href}"
+
+
+def generate_breadcrumb_jsonld(breadcrumbs, canonical_path=None):
     """Generate JSON-LD structured data for a breadcrumb trail.
 
     Args:
         breadcrumbs: List of (label, href) tuples.
+        canonical_path: The canonical path of the current page (for resolving relative URLs).
 
     Returns:
         JSON string of BreadcrumbList schema.
@@ -57,7 +86,9 @@ def generate_breadcrumb_jsonld(breadcrumbs):
     for i, (label, href) in enumerate(breadcrumbs):
         item = {"@type": "ListItem", "position": i + 2, "name": label}
         if href:
-            item["item"] = f"{SITE_URL}/{href}"
+            resolved = _resolve_breadcrumb_url(href, canonical_path)
+            if resolved:
+                item["item"] = resolved
         items.append(item)
     return json.dumps({
         "@context": "https://schema.org",
@@ -73,7 +104,7 @@ def generate_breadcrumb_jsonld(breadcrumbs):
 def page_template(title, description, keywords, breadcrumbs, content_html, depth=2,
                   canonical_path=None, og_image=None, og_type="website",
                   article_meta=None, json_ld=None, extra_css=None,
-                  geo_meta=None,
+                  geo_meta=None, hreflang_paths=None,
                   cta_title="Ready for Near-Zero Touch Enterprise Operations?",
                   cta_desc="See how BCS \u2014 the World's First Agentic System Integrator \u2014 delivers autonomous operations through Symphony, deKorvai, and Anugal.",
                   lang="en"):
@@ -146,6 +177,18 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
     if canonical_path:
         canonical_html = f'\n  <link rel="canonical" href="{SITE_URL}/{canonical_path}">'
 
+    # --- hreflang tags ---
+    hreflang_html = ""
+    if hreflang_paths:
+        for hl_lang, hl_path in hreflang_paths.items():
+            hreflang_html += f'\n  <link rel="alternate" hreflang="{hl_lang}" href="{SITE_URL}/{hl_path}">'
+        if "x-default" not in hreflang_paths and "en" in hreflang_paths:
+            hreflang_html += f'\n  <link rel="alternate" hreflang="x-default" href="{SITE_URL}/{hreflang_paths["en"]}">'
+    canonical_html += hreflang_html
+
+    # --- Resolved OG image (always present) ---
+    resolved_og_image = og_image or OG_DEFAULT_IMAGE
+
     # --- Open Graph tags ---
     og_html = f'''
   <meta property="og:title" content="{title} | Business Core Solutions">
@@ -153,17 +196,16 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
   <meta property="og:type" content="{og_type}">'''
     if canonical_path:
         og_html += f'\n  <meta property="og:url" content="{SITE_URL}/{canonical_path}">'
-    if og_image:
-        og_html += f'\n  <meta property="og:image" content="{og_image}">'
+    og_html += f'\n  <meta property="og:image" content="{resolved_og_image}">'
     og_html += f'\n  <meta property="og:site_name" content="Business Core Solutions">'
+    og_html += f'\n  <meta property="og:locale" content="{LOCALE_MAP.get(lang, "en_US")}">'
 
     # --- Twitter Card tags ---
     twitter_html = f'''
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title} | Business Core Solutions">
-  <meta name="twitter:description" content="{description}">'''
-    if og_image:
-        twitter_html += f'\n  <meta name="twitter:image" content="{og_image}">'
+  <meta name="twitter:description" content="{description}">
+  <meta name="twitter:image" content="{resolved_og_image}">'''
 
     # --- Article meta (for blog posts / articles) ---
     article_html = ""
@@ -194,8 +236,11 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
         for css_file in extra_css:
             extra_css_html += f'\n  <link rel="stylesheet" href="{"../" * depth}css/{css_file}">'
 
+    # --- Favicon ---
+    favicon_path = "../" * depth + "favicon.png"
+
     # --- JSON-LD structured data ---
-    breadcrumb_ld = generate_breadcrumb_jsonld(breadcrumbs)
+    breadcrumb_ld = generate_breadcrumb_jsonld(breadcrumbs, canonical_path=canonical_path)
     jsonld_html = f'''
   <script type="application/ld+json">
 {breadcrumb_ld}
@@ -213,7 +258,10 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title} | Business Core Solutions</title>
   <meta name="description" content="{description}">
-  <meta name="keywords" content="{keywords}">{canonical_html}{og_html}{twitter_html}{article_html}{geo_html}
+  <meta name="keywords" content="{keywords}">
+  <meta name="author" content="Business Core Solutions">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="{favicon_path}">{canonical_html}{og_html}{twitter_html}{article_html}{geo_html}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">

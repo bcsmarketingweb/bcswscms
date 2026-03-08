@@ -6,7 +6,7 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 
-from templates import slugify, page_template, l1_landing, detail_page, insights_listing, write_page
+from templates import slugify, page_template, l1_landing, detail_page, insights_listing, write_page, truncate_description
 
 
 def generate():
@@ -96,7 +96,7 @@ def generate():
         why_bcs = item[3]
         kw = item[4]
         content = detail_page(item[0], "Enterprise Transformation", item[1], features, why_bcs=why_bcs)
-        html = page_template(item[0], item[1][:160], kw, [("Solutions", "../index.html"), ("Enterprise Transformation", "index.html"), (item[0], None)], content, canonical_path=f"solutions/enterprise-transformation/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), kw, [("Solutions", "../index.html"), ("Enterprise Transformation", "index.html"), (item[0], None)], content, canonical_path=f"solutions/enterprise-transformation/{slug}.html")
         write_page(f"{ROOT}/solutions/enterprise-transformation/{slug}.html", html)
 
     # L2 pages under Enterprise Transformation
@@ -134,7 +134,7 @@ def generate():
     ]:
         slug = slugify(item[0])
         content = detail_page(item[1], "Enterprise Transformation", item[2], item[3])
-        html = page_template(item[1], item[2][:160], item[4], [("Solutions", "../index.html"), ("Enterprise Transformation", "index.html"), (item[1], None)], content, canonical_path=f"solutions/enterprise-transformation/{slug}.html")
+        html = page_template(item[1], truncate_description(item[2]), item[4], [("Solutions", "../index.html"), ("Enterprise Transformation", "index.html"), (item[1], None)], content, canonical_path=f"solutions/enterprise-transformation/{slug}.html")
         write_page(f"{ROOT}/solutions/enterprise-transformation/{slug}.html", html)
 
 
@@ -223,7 +223,7 @@ def generate():
     for item in cx_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "Customer Experience", item[1], item[2])
-        html = page_template(item[0], item[1][:160], item[3], [("Solutions", "../index.html"), ("Customer Experience", "index.html"), (item[0], None)], content, canonical_path=f"solutions/customer-experience/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Solutions", "../index.html"), ("Customer Experience", "index.html"), (item[0], None)], content, canonical_path=f"solutions/customer-experience/{slug}.html")
         write_page(f"{ROOT}/solutions/customer-experience/{slug}.html", html)
 
 
@@ -312,7 +312,7 @@ def generate():
     for item in oc_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "Enterprise Content", item[1], item[2])
-        html = page_template(item[0], item[1][:160], item[3], [("Solutions", "../index.html"), ("Enterprise Content", "index.html"), (item[0], None)], content, canonical_path=f"solutions/enterprise-content/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Solutions", "../index.html"), ("Enterprise Content", "index.html"), (item[0], None)], content, canonical_path=f"solutions/enterprise-content/{slug}.html")
         write_page(f"{ROOT}/solutions/enterprise-content/{slug}.html", html)
 
 
@@ -373,7 +373,7 @@ def generate():
     for item in data_analytics_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "Data & Analytics", item[1], item[2])
-        html = page_template(item[0], item[1][:160], item[3], [("Solutions", "../index.html"), ("Data & Analytics", "index.html"), (item[0], None)], content, canonical_path=f"solutions/data-analytics/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Solutions", "../index.html"), ("Data & Analytics", "index.html"), (item[0], None)], content, canonical_path=f"solutions/data-analytics/{slug}.html")
         write_page(f"{ROOT}/solutions/data-analytics/{slug}.html", html)
 
 
@@ -434,7 +434,7 @@ def generate():
     for item in aaas_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "Agentic As A Service", item[1], item[2])
-        html = page_template(item[0], item[1][:160], item[3], [("Solutions", "../index.html"), ("Agentic As A Service", "index.html"), (item[0], None)], content, canonical_path=f"solutions/agentic-as-a-service/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Solutions", "../index.html"), ("Agentic As A Service", "index.html"), (item[0], None)], content, canonical_path=f"solutions/agentic-as-a-service/{slug}.html")
         write_page(f"{ROOT}/solutions/agentic-as-a-service/{slug}.html", html)
 
 
@@ -573,7 +573,7 @@ def generate():
     for item in sap_svc_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "SAP Services", item[1], item[2])
-        html = page_template(item[0], item[1][:160], item[3], [("Services", "../index.html"), ("SAP Services", "index.html"), (item[0], None)], content, canonical_path=f"solutions/sap-services/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../index.html"), ("SAP Services", "index.html"), (item[0], None)], content, canonical_path=f"solutions/sap-services/{slug}.html")
         write_page(f"{ROOT}/solutions/sap-services/{slug}.html", html)
 
 
@@ -654,7 +654,7 @@ def generate():
     for item in sf_svc_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "Salesforce Services", item[1], item[2])
-        html = page_template(item[0], item[1][:160], item[3], [("Services", "../index.html"), ("Salesforce Services", "index.html"), (item[0], None)], content, canonical_path=f"solutions/salesforce-services/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../index.html"), ("Salesforce Services", "index.html"), (item[0], None)], content, canonical_path=f"solutions/salesforce-services/{slug}.html")
         write_page(f"{ROOT}/solutions/salesforce-services/{slug}.html", html)
 
 
@@ -707,7 +707,7 @@ def generate():
     for item in ot_svc_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "OpenText Services", item[1], item[2])
-        html = page_template(item[0], item[1][:160], item[3], [("Services", "../index.html"), ("OpenText Services", "index.html"), (item[0], None)], content, canonical_path=f"solutions/opentext-services/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../index.html"), ("OpenText Services", "index.html"), (item[0], None)], content, canonical_path=f"solutions/opentext-services/{slug}.html")
         write_page(f"{ROOT}/solutions/opentext-services/{slug}.html", html)
 
 
@@ -753,7 +753,7 @@ def generate():
     for item in cloud_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "Cloud & Infrastructure", item[1], item[2])
-        html = page_template(item[0], item[1][:160], item[3], [("Services", "../index.html"), ("Cloud & Infrastructure", "index.html"), (item[0], None)], content, canonical_path=f"solutions/cloud-infrastructure/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../index.html"), ("Cloud & Infrastructure", "index.html"), (item[0], None)], content, canonical_path=f"solutions/cloud-infrastructure/{slug}.html")
         write_page(f"{ROOT}/solutions/cloud-infrastructure/{slug}.html", html)
 
 
@@ -818,7 +818,7 @@ def generate():
     for item in data_practice_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "Data Practice", item[1], item[2])
-        html = page_template(item[0], item[1][:160], item[3], [("Services", "../index.html"), ("Data Practice", "index.html"), (item[0], None)], content, canonical_path=f"solutions/data-practice/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../index.html"), ("Data Practice", "index.html"), (item[0], None)], content, canonical_path=f"solutions/data-practice/{slug}.html")
         write_page(f"{ROOT}/solutions/data-practice/{slug}.html", html)
 
 

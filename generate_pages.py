@@ -42,7 +42,7 @@ def generate():
         et_children,
         related_platforms=["Symphony", "deKorvai", "Anugal"]
     )
-    html = page_template("Enterprise Transformation", "Enterprise transformation consulting and cloud ERP modernization by BCS", "enterprise transformation consulting, cloud erp modernization, intelligent enterprise enablement", [("Solutions", "../index.html"), ("Enterprise Transformation", None)], content, canonical_path="solutions/enterprise-transformation/index.html")
+    html = page_template("Enterprise Transformation", "Enterprise transformation consulting and cloud ERP modernization by BCS", "enterprise transformation consulting, cloud erp modernization, intelligent enterprise enablement", [("Solutions", "../../index.html#solutions"), ("Enterprise Transformation", None)], content, canonical_path="solutions/enterprise-transformation/index.html")
     write_page(f"{ROOT}/solutions/enterprise-transformation/index.html", html)
 
     # SAP Business Suite sub-page
@@ -53,11 +53,11 @@ def generate():
          "desc": "End-to-end transformation-as-a-service. Migration, modernization, and continuous innovation with managed support."},
         {"title": "GROW with SAP", "href": "grow-with-sap.html",
          "desc": "Rapid ERP adoption for mid-market enterprises through standardized cloud templates and prebuilt integrations."},
-        {"title": "SAP BTP", "href": "sap-btp.html",
+        {"title": "SAP BTP", "href": "sap-business-technology-platform-btp.html",
          "desc": "SAP's digital backbone connecting data, AI, and automation. BCS enables low-code extensions and integration on BTP."},
     ]
     content = l1_landing("SAP Business Suite", "Enterprise Transformation", "The complete portfolio of SAP enterprise solutions — orchestrated by BCS's Symphony platform. RISE, GROW, Cloud ERP, and BTP unified into a cohesive, autonomously-managed modernization framework.", "SAP's enterprise suite powers the world's most critical business processes. As the Agentic System Integrator, BCS goes beyond implementation — we embed Symphony orchestration into every component, from Cloud ERP deployment to BTP extension development, enabling near-zero touch operations. deKorvai ensures data integrity across migrations, and Anugal governs access from day one, delivering measurable value through orchestration density, not consultant headcount.", bs_children)
-    html = page_template("SAP Business Suite", "SAP Business Suite overview and implementation by BCS", "sap business suite overview, intelligent enterprise suite, sap digital transformation", [("Solutions", "../index.html"), ("Enterprise Transformation", "index.html"), ("SAP Business Suite", None)], content, canonical_path="solutions/enterprise-transformation/sap-business-suite.html")
+    html = page_template("SAP Business Suite", "SAP Business Suite overview and implementation by BCS", "sap business suite overview, intelligent enterprise suite, sap digital transformation", [("Solutions", "../../index.html#solutions"), ("Enterprise Transformation", "index.html"), ("SAP Business Suite", None)], content, canonical_path="solutions/enterprise-transformation/sap-business-suite.html")
     write_page(f"{ROOT}/solutions/enterprise-transformation/sap-business-suite.html", html)
 
     # L3 pages under SAP Business Suite
@@ -96,7 +96,7 @@ def generate():
         why_bcs = item[3]
         kw = item[4]
         content = detail_page(item[0], "Enterprise Transformation", item[1], features, why_bcs=why_bcs)
-        html = page_template(item[0], truncate_description(item[1]), kw, [("Solutions", "../index.html"), ("Enterprise Transformation", "index.html"), (item[0], None)], content, canonical_path=f"solutions/enterprise-transformation/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), kw, [("Solutions", "../../index.html#solutions"), ("Enterprise Transformation", "index.html"), (item[0], None)], content, canonical_path=f"solutions/enterprise-transformation/{slug}.html")
         write_page(f"{ROOT}/solutions/enterprise-transformation/{slug}.html", html)
 
     # L2 pages under Enterprise Transformation
@@ -134,7 +134,7 @@ def generate():
     ]:
         slug = slugify(item[0])
         content = detail_page(item[1], "Enterprise Transformation", item[2], item[3])
-        html = page_template(item[1], truncate_description(item[2]), item[4], [("Solutions", "../index.html"), ("Enterprise Transformation", "index.html"), (item[1], None)], content, canonical_path=f"solutions/enterprise-transformation/{slug}.html")
+        html = page_template(item[1], truncate_description(item[2]), item[4], [("Solutions", "../../index.html#solutions"), ("Enterprise Transformation", "index.html"), (item[1], None)], content, canonical_path=f"solutions/enterprise-transformation/{slug}.html")
         write_page(f"{ROOT}/solutions/enterprise-transformation/{slug}.html", html)
 
 
@@ -148,12 +148,12 @@ def generate():
         {"title": "Agentforce", "href": "agentforce.html", "desc": "Agentic AI augmentation — the conversational layer of BCS's tri-modal intelligence model for autonomous CX operations."},
         {"title": "Salesforce Revenue Cloud", "href": "salesforce-revenue-cloud.html", "desc": "Symphony-orchestrated pricing, approvals, and quote governance with autonomous CPQ-Finance workflows."},
         {"title": "Field Service Lightning", "href": "field-service-lightning.html", "desc": "Symphony-coordinated scheduling, dispatch optimization, and mobile-first field operations with near-zero touch dispatching."},
-        {"title": "MuleSoft Anypoint", "href": "mulesoft-anypoint.html", "desc": "API-led integration connecting Salesforce with SAP and enterprise systems — orchestrated by Symphony's control plane."},
+        {"title": "MuleSoft Anypoint", "href": "mulesoft-anypoint-platform.html", "desc": "API-led integration connecting Salesforce with SAP and enterprise systems — orchestrated by Symphony's control plane."},
         {"title": "Salesforce AppExchange", "href": "salesforce-appexchange.html", "desc": "Enterprise app development extending Salesforce with Anugal-governed access and Symphony-managed lifecycle operations."},
     ]
 
     content = l1_landing("Customer Experience Transformation", "Solutions", "Accelerate revenue and delight customers with BCS — the Agentic System Integrator. Symphony-orchestrated cross-cloud workflows, deKorvai-validated CRM data, and tri-modal intelligence evolve your CX from rule-based to ambient.", "BCS transforms customer experience through Salesforce implementations powered by agentic orchestration. Symphony coordinates cross-cloud workflows, deKorvai ensures CRM data integrity, and our tri-modal intelligence approach evolves your CX from rule-based automation to ambient, self-healing operations. Unlike traditional SIs who deliver projects and walk away, BCS embeds orchestration density into every engagement — scaling outcomes, not consultants.", cx_children, related_platforms=["Symphony", "deKorvai", "MuleSoft"])
-    html = page_template("Customer Experience Transformation", "Customer experience and CRM transformation with Salesforce by BCS", "customer experience management, CRM software, salesforce CRM", [("Solutions", "../index.html"), ("Customer Experience", None)], content, canonical_path="solutions/customer-experience/index.html")
+    html = page_template("Customer Experience Transformation", "Customer experience and CRM transformation with Salesforce by BCS", "customer experience management, CRM software, salesforce CRM", [("Solutions", "../../index.html#solutions"), ("Customer Experience", None)], content, canonical_path="solutions/customer-experience/index.html")
     write_page(f"{ROOT}/solutions/customer-experience/index.html", html)
 
     # CX detail pages
@@ -223,7 +223,7 @@ def generate():
     for item in cx_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "Customer Experience", item[1], item[2])
-        html = page_template(item[0], truncate_description(item[1]), item[3], [("Solutions", "../index.html"), ("Customer Experience", "index.html"), (item[0], None)], content, canonical_path=f"solutions/customer-experience/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Solutions", "../../index.html#solutions"), ("Customer Experience", "index.html"), (item[0], None)], content, canonical_path=f"solutions/customer-experience/{slug}.html")
         write_page(f"{ROOT}/solutions/customer-experience/{slug}.html", html)
 
 
@@ -234,7 +234,7 @@ def generate():
         {"title": "OpenText Info Archive", "href": "opentext-info-archive.html", "desc": "Compliant data archiving and application decommissioning with deKorvai data validation and Symphony-orchestrated retention workflows."},
         {"title": "OpenText Capture", "href": "opentext-capture.html", "desc": "AI-driven OCR and data extraction with deKorvai quality validation and Symphony-orchestrated classification workflows."},
         {"title": "OpenText Process Automation", "href": "opentext-process-automation.html", "desc": "Low-code workflow orchestration amplified by Symphony's control plane for autonomous, cross-system content operations."},
-        {"title": "OpenText DAM", "href": "opentext-dam.html", "desc": "Centralized brand asset management with Symphony-orchestrated multichannel publishing and Anugal-governed access."},
+        {"title": "OpenText DAM", "href": "opentext-digital-asset-management.html", "desc": "Centralized brand asset management with Symphony-orchestrated multichannel publishing and Anugal-governed access."},
         {"title": "OpenText RightFax", "href": "opentext-rightfax.html", "desc": "Symphony-automated secure document exchange and fax operations for regulated industries with Anugal compliance governance."},
         {"title": "OpenText Content Hub", "href": "opentext-content-hub.html", "desc": "Cloud content platform with deKorvai-driven metadata quality and Symphony-orchestrated lifecycle automation."},
         {"title": "OpenText Exstream", "href": "opentext-exstream.html", "desc": "Symphony-orchestrated omnichannel communications with deKorvai-validated templates and near-zero touch batch generation."},
@@ -242,7 +242,7 @@ def generate():
     ]
 
     content = l1_landing("Enterprise Content Transformation", "Solutions", "Modernize enterprise content with BCS — the Agentic System Integrator. Symphony-orchestrated content workflows, deKorvai-driven data quality for archives, and Anugal-governed access policies transform static repositories into autonomous information systems.", "BCS modernizes enterprise content management with OpenText — amplified by Symphony's orchestration engine. Automated content workflows, deKorvai-driven data quality for archives, and Anugal-governed access policies transform static content repositories into intelligent, autonomous information systems. Our Agentic System Integrator approach delivers orchestration density that scales content operations without scaling headcount.", oc_children, related_platforms=["Symphony", "deKorvai", "Anugal"])
-    html = page_template("Enterprise Content Transformation", "OpenText enterprise content management and ECM modernization by BCS", "opentext solutions, enterprise content management, ecm modernization", [("Solutions", "../index.html"), ("Enterprise Content", None)], content, canonical_path="solutions/enterprise-content/index.html")
+    html = page_template("Enterprise Content Transformation", "OpenText enterprise content management and ECM modernization by BCS", "opentext solutions, enterprise content management, ecm modernization", [("Solutions", "../../index.html#solutions"), ("Enterprise Content", None)], content, canonical_path="solutions/enterprise-content/index.html")
     write_page(f"{ROOT}/solutions/enterprise-content/index.html", html)
 
     # OpenText detail pages
@@ -312,14 +312,14 @@ def generate():
     for item in oc_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "Enterprise Content", item[1], item[2])
-        html = page_template(item[0], truncate_description(item[1]), item[3], [("Solutions", "../index.html"), ("Enterprise Content", "index.html"), (item[0], None)], content, canonical_path=f"solutions/enterprise-content/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Solutions", "../../index.html#solutions"), ("Enterprise Content", "index.html"), (item[0], None)], content, canonical_path=f"solutions/enterprise-content/{slug}.html")
         write_page(f"{ROOT}/solutions/enterprise-content/{slug}.html", html)
 
 
     # --- Data & Analytics Solutions ---
 
     data_analytics_solutions = [
-        {"title": "SAP BW/4HANA", "href": "sap-bw4hana.html", "desc": "Next-generation SAP data warehousing — real-time analytics, simplified data modeling, and native HANA optimization for enterprise reporting and planning."},
+        {"title": "SAP BW/4HANA", "href": "sap-bw-4hana.html", "desc": "Next-generation SAP data warehousing — real-time analytics, simplified data modeling, and native HANA optimization for enterprise reporting and planning."},
         {"title": "SAP Datasphere", "href": "sap-datasphere.html", "desc": "Unified data fabric connecting SAP and non-SAP sources — federated data access, replication services, and business semantics for cross-platform analytics."},
         {"title": "SAP Business Data Cloud", "href": "sap-business-data-cloud.html", "desc": "SAP's managed data-as-a-service offering combining Datasphere with curated business content — pre-built data products and cross-enterprise analytics."},
         {"title": "Azure Data Platform", "href": "azure-data-platform.html", "desc": "Azure Synapse Analytics, Data Factory, Databricks, and Azure Data Lake — enterprise-scale cloud analytics with native SAP integration and deKorvai quality governance."},
@@ -328,7 +328,7 @@ def generate():
     ]
 
     content = l1_landing("Data & Analytics", "Solutions", "Enterprise data platforms from the World's First Agentic System Integrator. SAP BW/4HANA, SAP Datasphere, SAP BDC, Azure, AWS, and GCP data platforms — unified with Symphony orchestration and deKorvai data quality.", "BCS delivers enterprise data platform solutions spanning SAP and hyperscaler ecosystems. Whether your data strategy runs on SAP BW/4HANA and Datasphere, Azure Synapse and Databricks, AWS Redshift and Lake Formation, or Google BigQuery — we architect, implement, and operate data platforms that power your analytics and AI initiatives. deKorvai ensures data quality at every layer. Symphony orchestrates cross-platform data flows. The result: trusted data, accessible everywhere.", data_analytics_solutions, related_platforms=["deKorvai", "Symphony"])
-    html = page_template("Data & Analytics Solutions", "Enterprise data platform solutions — SAP BW/4HANA, Datasphere, BDC, Azure Synapse, AWS Redshift, GCP BigQuery by BCS.", "SAP BW, SAP Datasphere, SAP BDC, Azure Synapse, AWS Redshift, GCP BigQuery, data platform, data analytics, enterprise data", [("Solutions", "../index.html"), ("Data & Analytics", None)], content, canonical_path="solutions/data-analytics/index.html")
+    html = page_template("Data & Analytics Solutions", "Enterprise data platform solutions — SAP BW/4HANA, Datasphere, BDC, Azure Synapse, AWS Redshift, GCP BigQuery by BCS.", "SAP BW, SAP Datasphere, SAP BDC, Azure Synapse, AWS Redshift, GCP BigQuery, data platform, data analytics, enterprise data", [("Solutions", "../../index.html#solutions"), ("Data & Analytics", None)], content, canonical_path="solutions/data-analytics/index.html")
     write_page(f"{ROOT}/solutions/data-analytics/index.html", html)
 
     data_analytics_details = [
@@ -373,7 +373,7 @@ def generate():
     for item in data_analytics_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "Data & Analytics", item[1], item[2])
-        html = page_template(item[0], truncate_description(item[1]), item[3], [("Solutions", "../index.html"), ("Data & Analytics", "index.html"), (item[0], None)], content, canonical_path=f"solutions/data-analytics/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Solutions", "../../index.html#solutions"), ("Data & Analytics", "index.html"), (item[0], None)], content, canonical_path=f"solutions/data-analytics/{slug}.html")
         write_page(f"{ROOT}/solutions/data-analytics/{slug}.html", html)
 
 
@@ -389,7 +389,7 @@ def generate():
     ]
 
     content = l1_landing("Agentic As A Service", "Solutions", "Enterprise agentic automation from the World's First Agentic System Integrator. We design, build, deploy, and operate AI agents that automate your enterprise processes — from assessment to fully autonomous operations.", "BCS delivers Agentic As A Service — a complete offering for enterprises that want AI agents automating their operations without building the capability in-house. We bring Symphony's orchestration control plane, pre-built agent patterns for 400+ enterprise use cases, and the tri-modal intelligence framework that evolves operations from rule-based automation to fully autonomous AI. Whether it's automating SAP operations, orchestrating cross-platform workflows, or building custom AI agents — BCS delivers it as a managed service.", aaas_solutions, related_platforms=["Symphony", "Anugal", "deKorvai"])
-    html = page_template("Agentic As A Service", "Agentic automation as a managed service — AI agent design, orchestration deployment, and autonomous operations by BCS.", "agentic as a service, AI agents, enterprise automation, orchestration, Symphony, autonomous operations, agentic system integrator, AaaS", [("Solutions", "../index.html"), ("Agentic As A Service", None)], content, canonical_path="solutions/agentic-as-a-service/index.html")
+    html = page_template("Agentic As A Service", "Agentic automation as a managed service — AI agent design, orchestration deployment, and autonomous operations by BCS.", "agentic as a service, AI agents, enterprise automation, orchestration, Symphony, autonomous operations, agentic system integrator, AaaS", [("Solutions", "../../index.html#solutions"), ("Agentic As A Service", None)], content, canonical_path="solutions/agentic-as-a-service/index.html")
     write_page(f"{ROOT}/solutions/agentic-as-a-service/index.html", html)
 
     aaas_details = [
@@ -434,7 +434,7 @@ def generate():
     for item in aaas_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "Agentic As A Service", item[1], item[2])
-        html = page_template(item[0], truncate_description(item[1]), item[3], [("Solutions", "../index.html"), ("Agentic As A Service", "index.html"), (item[0], None)], content, canonical_path=f"solutions/agentic-as-a-service/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Solutions", "../../index.html#solutions"), ("Agentic As A Service", "index.html"), (item[0], None)], content, canonical_path=f"solutions/agentic-as-a-service/{slug}.html")
         write_page(f"{ROOT}/solutions/agentic-as-a-service/{slug}.html", html)
 
 
@@ -449,7 +449,7 @@ def generate():
         {"title": "SAP Consulting", "href": "sap-consulting.html", "desc": "ASI-powered business process assessment, architecture blueprinting, and transformation roadmaps embedding Symphony orchestration from day one."},
         {"title": "SAP Implementation", "href": "sap-implementation.html", "desc": "Full lifecycle delivery with Symphony-orchestrated cutover, deKorvai-validated data migration, and Anugal-governed access from go-live."},
         {"title": "SAP Integration", "href": "sap-integration.html", "desc": "Symphony-orchestrated integration connecting SAP with Salesforce, OpenText, and any application — autonomous, self-healing connectivity."},
-        {"title": "SAP S/4HANA Migrations", "href": "sap-s4hana-migrations.html", "desc": "Symphony-orchestrated migrations with deKorvai data validation — greenfield, brownfield, and selective approaches with near-zero touch cutover."},
+        {"title": "SAP S/4HANA Migrations", "href": "sap-s-4hana-migrations.html", "desc": "Symphony-orchestrated migrations with deKorvai data validation — greenfield, brownfield, and selective approaches with near-zero touch cutover."},
         {"title": "SAP Rollout", "href": "sap-rollout.html", "desc": "Multi-country rollout with Symphony-managed parallel deployment, Anugal-governed localized access, and orchestration density scaling."},
         {"title": "SAP Licenses", "href": "sap-licenses.html", "desc": "Symphony License Manager for autonomous license tracking, usage analytics, and cost optimization — orchestration, not spreadsheets."},
         {"title": "SAP Fiori", "href": "sap-fiori.html", "desc": "User experience enablement with Symphony-optimized performance, embedded analytics, and tri-modal intelligence-ready UI design."},
@@ -457,12 +457,12 @@ def generate():
         {"title": "SAP Functional Customization", "href": "sap-functional-customization.html", "desc": "Modular enhancements across FI/CO, MM, SD, PP, and HR — with Symphony-orchestrated configuration management and deKorvai validation."},
         {"title": "SAP Technical Configuration", "href": "sap-technical-configuration.html", "desc": "Symphony-integrated BTP extensions, performance tuning, and autonomous landscape governance with near-zero touch operations."},
         {"title": "SAP Test Automation", "href": "sap-test-automation.html", "desc": "Symphony-orchestrated regression and UAT automation — autonomous test execution, quality dashboards, and early defect containment."},
-        {"title": "SAP Process Automation", "href": "sap-process-automation.html", "desc": "Symphony-driven autonomous automation of FI/CO, MM, SD, and PP processes — near-zero touch operations across 400+ use cases."},
+        {"title": "SAP Process Automation", "href": "sap-functional-process-automation.html", "desc": "Symphony-driven autonomous automation of FI/CO, MM, SD, and PP processes — near-zero touch operations across 400+ use cases."},
         {"title": "SAP Managed Services", "href": "sap-managed-services.html", "desc": "Symphony-powered 24x7 managed operations with autonomous monitoring, self-healing workflows, and orchestration-first SLA governance."},
     ]
 
     content = l1_landing("SAP Services", "Services", "End-to-end SAP expertise from the Agentic System Integrator. Symphony-orchestrated delivery, deKorvai-validated migrations, and Anugal-governed access — achieving near-zero touch operations, not just project completion.", "BCS delivers the full spectrum of SAP services — but as the Agentic System Integrator, we go beyond consulting, implementation, and migration. We embed Symphony orchestration, deKorvai data quality, and Anugal identity governance into every engagement, reducing effort by up to 85% through orchestration density. The result: autonomous operations that scale without adding consultants — near-zero touch SAP from day one.", sap_svc, related_platforms=["Symphony", "deKorvai", "Anugal"])
-    html = page_template("SAP Services", "End-to-end SAP consulting, implementation, and managed services by BCS", "sap consulting partner, enterprise sap services, sap implementation expert", [("Services", "../index.html"), ("SAP Services", None)], content, canonical_path="solutions/sap-services/index.html")
+    html = page_template("SAP Services", "End-to-end SAP consulting, implementation, and managed services by BCS", "sap consulting partner, enterprise sap services, sap implementation expert", [("Services", "../../index.html#services"), ("SAP Services", None)], content, canonical_path="solutions/sap-services/index.html")
     write_page(f"{ROOT}/solutions/sap-services/index.html", html)
 
     sap_svc_details = [
@@ -573,7 +573,7 @@ def generate():
     for item in sap_svc_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "SAP Services", item[1], item[2])
-        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../index.html"), ("SAP Services", "index.html"), (item[0], None)], content, canonical_path=f"solutions/sap-services/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../../index.html#services"), ("SAP Services", "index.html"), (item[0], None)], content, canonical_path=f"solutions/sap-services/{slug}.html")
         write_page(f"{ROOT}/solutions/sap-services/{slug}.html", html)
 
 
@@ -585,13 +585,13 @@ def generate():
         {"title": "Salesforce Integration", "href": "salesforce-integration.html", "desc": "Symphony-orchestrated integration with SAP, OpenText, and enterprise systems — autonomous, self-healing cross-platform connectivity."},
         {"title": "Salesforce Data Cloud Services", "href": "salesforce-data-cloud-services.html", "desc": "Customer 360 powered by deKorvai's data quality, scrambling, and ETL — the data foundation for agentic CX operations."},
         {"title": "Salesforce Managed Services", "href": "salesforce-managed-services.html", "desc": "Symphony-powered post-implementation operations with autonomous monitoring, release management, and near-zero touch CRM governance."},
-        {"title": "Adoption & Change Enablement", "href": "adoption-change-enablement.html", "desc": "Tri-modal intelligence adoption programs — guiding users from rule-based CRM to conversational agentic to ambient autonomous operations."},
+        {"title": "Adoption & Change Enablement", "href": "adoption-and-change-enablement.html", "desc": "Tri-modal intelligence adoption programs — guiding users from rule-based CRM to conversational agentic to ambient autonomous operations."},
         {"title": "Salesforce Reseller Licensing", "href": "salesforce-reseller-licensing.html", "desc": "Authorized license reselling with Symphony-managed usage analytics, autonomous renewal tracking, and cost optimization."},
         {"title": "Agentforce Services", "href": "agentforce-services.html", "desc": "Agentic AI enablement — the conversational layer of BCS's tri-modal intelligence model with Symphony cross-platform orchestration."},
     ]
 
     content = l1_landing("Salesforce Services", "Services", "CRM services from the Agentic System Integrator. Symphony-orchestrated delivery, deKorvai-validated CRM data, and tri-modal intelligence — transforming Salesforce from a CRM tool to an autonomous customer operations platform.", "BCS delivers comprehensive Salesforce services — but as the Agentic System Integrator, we embed Symphony orchestration, deKorvai data quality, and Anugal identity governance into every engagement. The result: CRM implementations that don't just go live — they operate autonomously, scale through orchestration density, and evolve through tri-modal intelligence from rule-based to ambient operations.", sf_svc, related_platforms=["Symphony", "deKorvai", "MuleSoft"])
-    html = page_template("Salesforce Services", "Salesforce consulting, development, implementation, and managed services by BCS", "salesforce consulting partner, crm modernization, customer 360 enablement", [("Services", "../index.html"), ("Salesforce Services", None)], content, canonical_path="solutions/salesforce-services/index.html")
+    html = page_template("Salesforce Services", "Salesforce consulting, development, implementation, and managed services by BCS", "salesforce consulting partner, crm modernization, customer 360 enablement", [("Services", "../../index.html#services"), ("Salesforce Services", None)], content, canonical_path="solutions/salesforce-services/index.html")
     write_page(f"{ROOT}/solutions/salesforce-services/index.html", html)
 
     sf_svc_details = [
@@ -654,21 +654,21 @@ def generate():
     for item in sf_svc_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "Salesforce Services", item[1], item[2])
-        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../index.html"), ("Salesforce Services", "index.html"), (item[0], None)], content, canonical_path=f"solutions/salesforce-services/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../../index.html#services"), ("Salesforce Services", "index.html"), (item[0], None)], content, canonical_path=f"solutions/salesforce-services/{slug}.html")
         write_page(f"{ROOT}/solutions/salesforce-services/{slug}.html", html)
 
 
     # OpenText Services
     ot_svc = [
-        {"title": "OpenText Consulting & Advisory", "href": "opentext-consulting.html", "desc": "ASI-powered ECM strategy with Symphony orchestration planning, deKorvai data quality assessment, and Anugal governance roadmaps."},
-        {"title": "OpenText Implementation & Migration", "href": "opentext-implementation.html", "desc": "Symphony-orchestrated implementation for ECM, Documentum, xECM, Capture, and Exstream with deKorvai-validated content migration."},
-        {"title": "OpenText Integration & Automation", "href": "opentext-integration.html", "desc": "Symphony-orchestrated integration connecting OpenText with SAP, Salesforce, and enterprise systems for autonomous content operations."},
-        {"title": "OpenText Managed Services", "href": "opentext-managed-services.html", "desc": "Symphony-powered 24x7 managed operations with autonomous monitoring, self-healing content workflows, and near-zero touch governance."},
-        {"title": "OpenText Training & Hypercare", "href": "opentext-training.html", "desc": "Tri-modal intelligence adoption programs and post-go-live support — preparing teams for autonomous content operations."},
+        {"title": "OpenText Consulting & Advisory", "href": "opentext-consulting-and-advisory.html", "desc": "ASI-powered ECM strategy with Symphony orchestration planning, deKorvai data quality assessment, and Anugal governance roadmaps."},
+        {"title": "OpenText Implementation & Migration", "href": "opentext-implementation-and-migration.html", "desc": "Symphony-orchestrated implementation for ECM, Documentum, xECM, Capture, and Exstream with deKorvai-validated content migration."},
+        {"title": "OpenText Integration & Automation", "href": "opentext-integration-and-automation.html", "desc": "Symphony-orchestrated integration connecting OpenText with SAP, Salesforce, and enterprise systems for autonomous content operations."},
+        {"title": "OpenText Managed Services", "href": "opentext-managed-services-and-support.html", "desc": "Symphony-powered 24x7 managed operations with autonomous monitoring, self-healing content workflows, and near-zero touch governance."},
+        {"title": "OpenText Training & Hypercare", "href": "opentext-training-and-hypercare.html", "desc": "Tri-modal intelligence adoption programs and post-go-live support — preparing teams for autonomous content operations."},
     ]
 
     content = l1_landing("OpenText Services", "Services", "OpenText services from the Agentic System Integrator. Symphony-orchestrated content operations, deKorvai-validated archives, and Anugal-governed access — transforming ECM from passive storage to autonomous content intelligence.", "BCS delivers comprehensive OpenText services — but as the Agentic System Integrator, we embed Symphony orchestration, deKorvai data quality, and Anugal identity governance into every engagement. The result: content operations that run autonomously, scale through orchestration density, and evolve from rule-based workflows to ambient content intelligence.", ot_svc, related_platforms=["Symphony", "deKorvai", "Anugal"])
-    html = page_template("OpenText Services", "OpenText consulting, implementation, integration, and managed services by BCS", "opentext consulting partner, enterprise content services provider", [("Services", "../index.html"), ("OpenText Services", None)], content, canonical_path="solutions/opentext-services/index.html")
+    html = page_template("OpenText Services", "OpenText consulting, implementation, integration, and managed services by BCS", "opentext consulting partner, enterprise content services provider", [("Services", "../../index.html#services"), ("OpenText Services", None)], content, canonical_path="solutions/opentext-services/index.html")
     write_page(f"{ROOT}/solutions/opentext-services/index.html", html)
 
     ot_svc_details = [
@@ -707,7 +707,7 @@ def generate():
     for item in ot_svc_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "OpenText Services", item[1], item[2])
-        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../index.html"), ("OpenText Services", "index.html"), (item[0], None)], content, canonical_path=f"solutions/opentext-services/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../../index.html#services"), ("OpenText Services", "index.html"), (item[0], None)], content, canonical_path=f"solutions/opentext-services/{slug}.html")
         write_page(f"{ROOT}/solutions/opentext-services/{slug}.html", html)
 
 
@@ -720,7 +720,7 @@ def generate():
     ]
 
     content = l1_landing("Cloud & Infrastructure Services", "Services", "Cloud services from the Agentic System Integrator. Symphony-orchestrated infrastructure, Anugal-governed security, and near-zero touch operations — cloud transformation that runs itself.", "BCS delivers cloud transformation services powered by the Agentic System Integrator approach. Symphony orchestrates infrastructure operations across AWS, Azure, and GCP with autonomous monitoring and self-healing capabilities. Anugal governs cloud identity and access. The result: near-zero touch cloud operations with orchestration density that scales without scaling headcount.", cloud_svc, related_platforms=["Symphony", "Anugal"])
-    html = page_template("Cloud & Infrastructure Services", "Cloud migration, infrastructure management, DevOps, and security services by BCS", "cloud transformation partner, hybrid infrastructure services", [("Services", "../index.html"), ("Cloud & Infrastructure", None)], content, canonical_path="solutions/cloud-infrastructure/index.html")
+    html = page_template("Cloud & Infrastructure Services", "Cloud migration, infrastructure management, DevOps, and security services by BCS", "cloud transformation partner, hybrid infrastructure services", [("Services", "../../index.html#services"), ("Cloud & Infrastructure", None)], content, canonical_path="solutions/cloud-infrastructure/index.html")
     write_page(f"{ROOT}/solutions/cloud-infrastructure/index.html", html)
 
     cloud_details = [
@@ -753,7 +753,7 @@ def generate():
     for item in cloud_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "Cloud & Infrastructure", item[1], item[2])
-        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../index.html"), ("Cloud & Infrastructure", "index.html"), (item[0], None)], content, canonical_path=f"solutions/cloud-infrastructure/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../../index.html#services"), ("Cloud & Infrastructure", "index.html"), (item[0], None)], content, canonical_path=f"solutions/cloud-infrastructure/{slug}.html")
         write_page(f"{ROOT}/solutions/cloud-infrastructure/{slug}.html", html)
 
 
@@ -771,7 +771,7 @@ def generate():
     ]
 
     content = l1_landing("Data Practice", "Services", "Data services from the World's First Agentic System Integrator. Setting up, managing, and optimizing data platforms across Azure, AWS, GCP, SAP BW, and Datasphere — with Symphony-orchestrated automation and deKorvai-governed data quality.", "BCS delivers comprehensive data practice services powered by the Agentic System Integrator approach. From setting up enterprise data platforms on Azure, AWS, GCP, SAP BDC, SAP BW/4HANA, and SAP Datasphere to managing them with Symphony-orchestrated autonomous operations — we help enterprises build modern data foundations. deKorvai ensures data quality, scrambling, and ETL governance. Anugal governs data access and identity. The result: data platforms that run with near-zero touch operations and orchestration density that scales.", data_practice_svc, related_platforms=["deKorvai", "Symphony", "Anugal"])
-    html = page_template("Data Practice — Data Platform Services", "Data platform setup and management services on Azure, AWS, GCP, SAP BW, and Datasphere by BCS — the World's First Agentic System Integrator.", "data platform services, data practice, Azure data, AWS data, GCP BigQuery, SAP BW, SAP Datasphere, SAP BDC, data migration, data governance, data analytics", [("Services", "../index.html"), ("Data Practice", None)], content, canonical_path="solutions/data-practice/index.html")
+    html = page_template("Data Practice — Data Platform Services", "Data platform setup and management services on Azure, AWS, GCP, SAP BW, and Datasphere by BCS — the World's First Agentic System Integrator.", "data platform services, data practice, Azure data, AWS data, GCP BigQuery, SAP BW, SAP Datasphere, SAP BDC, data migration, data governance, data analytics", [("Services", "../../index.html#services"), ("Data Practice", None)], content, canonical_path="solutions/data-practice/index.html")
     write_page(f"{ROOT}/solutions/data-practice/index.html", html)
 
     data_practice_details = [
@@ -818,7 +818,7 @@ def generate():
     for item in data_practice_details:
         slug = slugify(item[0])
         content = detail_page(item[0], "Data Practice", item[1], item[2])
-        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../index.html"), ("Data Practice", "index.html"), (item[0], None)], content, canonical_path=f"solutions/data-practice/{slug}.html")
+        html = page_template(item[0], truncate_description(item[1]), item[3], [("Services", "../../index.html#services"), ("Data Practice", "index.html"), (item[0], None)], content, canonical_path=f"solutions/data-practice/{slug}.html")
         write_page(f"{ROOT}/solutions/data-practice/{slug}.html", html)
 
 

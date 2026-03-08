@@ -186,7 +186,7 @@ def build_blogs():
             post["keywords"],
             [
                 ("Insights", "../index.html"),
-                ("Blogs", "index.html"),
+                ("Blogs", "../blogs.html"),
                 (post["title"], None),
             ],
             content_html,
@@ -380,7 +380,7 @@ def build_content_type(content_dir_name, output_dir, section_label,
             item["keywords"],
             [
                 ("Insights", "../index.html"),
-                (section_label, "index.html"),
+                (section_label, f"../{output_dir}.html"),
                 (item["title"], None),
             ],
             detail_html,

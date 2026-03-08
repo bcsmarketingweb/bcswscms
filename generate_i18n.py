@@ -934,7 +934,7 @@ def generate_l1_pages(lang):
         {"title": t("sol_et_child_6_title", lang), "href": f"{root_prefix}solutions/enterprise-transformation/sap-toolchain.html", "desc": t("sol_et_child_6_desc", lang)},
     ]
     content = l1_landing(t("sol_et_title", lang), t("sol_et_tag", lang), t("sol_et_subtitle", lang), t("sol_et_desc", lang), et_children, related_platforms=["Symphony", "deKorvai", "Anugal"], lang=lang)
-    html = page_template(t("sol_et_title", lang), t("sol_et_subtitle", lang), "enterprise transformation", [(t("nav_solutions", lang), "../index.html"), (t("sol_et_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/enterprise-transformation/index.html")
+    html = page_template(t("sol_et_title", lang), t("sol_et_subtitle", lang), "enterprise transformation", [(t("nav_solutions", lang), "../../index.html#solutions"), (t("sol_et_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/enterprise-transformation/index.html")
     write_page(f"{ROOT}/{lang}/solutions/enterprise-transformation/index.html", html)
     print(f"  [+] {lang}/solutions/enterprise-transformation/index.html")
 
@@ -954,7 +954,7 @@ def generate_l1_pages(lang):
         {"title": t("sol_cx_child_10_title", lang), "href": f"{root_prefix}solutions/customer-experience/salesforce-appexchange.html", "desc": t("sol_cx_child_10_desc", lang)},
     ]
     content = l1_landing(t("sol_cx_title", lang), t("sol_et_tag", lang), t("sol_cx_subtitle", lang), t("sol_cx_desc", lang), cx_children, related_platforms=["Symphony", "deKorvai", "Anugal"], lang=lang)
-    html = page_template(t("sol_cx_title", lang), t("sol_cx_subtitle", lang), "customer experience, salesforce", [(t("nav_solutions", lang), "../index.html"), (t("sol_cx_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/customer-experience/index.html")
+    html = page_template(t("sol_cx_title", lang), t("sol_cx_subtitle", lang), "customer experience, salesforce", [(t("nav_solutions", lang), "../../index.html#solutions"), (t("sol_cx_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/customer-experience/index.html")
     write_page(f"{ROOT}/{lang}/solutions/customer-experience/index.html", html)
     print(f"  [+] {lang}/solutions/customer-experience/index.html")
 
@@ -974,7 +974,7 @@ def generate_l1_pages(lang):
         {"title": t("sol_ec_child_10_title", lang), "href": f"{root_prefix}solutions/enterprise-content/opentext-documentum.html", "desc": t("sol_ec_child_10_desc", lang)},
     ]
     content = l1_landing(t("sol_ec_title", lang), t("sol_et_tag", lang), t("sol_ec_subtitle", lang), t("sol_ec_desc", lang), ec_children, related_platforms=["Symphony", "deKorvai", "Anugal"], lang=lang)
-    html = page_template(t("sol_ec_title", lang), t("sol_ec_subtitle", lang), "enterprise content management, opentext", [(t("nav_solutions", lang), "../index.html"), (t("sol_ec_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/enterprise-content/index.html")
+    html = page_template(t("sol_ec_title", lang), t("sol_ec_subtitle", lang), "enterprise content management, opentext", [(t("nav_solutions", lang), "../../index.html#solutions"), (t("sol_ec_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/enterprise-content/index.html")
     write_page(f"{ROOT}/{lang}/solutions/enterprise-content/index.html", html)
     print(f"  [+] {lang}/solutions/enterprise-content/index.html")
 
@@ -990,7 +990,7 @@ def generate_l1_pages(lang):
         {"title": t("sol_da_child_6_title", lang), "href": f"{root_prefix}solutions/data-analytics/gcp-data-platform.html", "desc": t("sol_da_child_6_desc", lang)},
     ]
     content = l1_landing(t("sol_da_title", lang), t("sol_et_tag", lang), t("sol_da_subtitle", lang), t("sol_da_desc", lang), da_children, related_platforms=["Symphony", "deKorvai"], lang=lang)
-    html = page_template(t("sol_da_title", lang), t("sol_da_subtitle", lang), "data analytics, SAP BW, datasphere", [(t("nav_solutions", lang), "../index.html"), (t("sol_da_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/data-analytics/index.html")
+    html = page_template(t("sol_da_title", lang), t("sol_da_subtitle", lang), "data analytics, SAP BW, datasphere", [(t("nav_solutions", lang), "../../index.html#solutions"), (t("sol_da_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/data-analytics/index.html")
     write_page(f"{ROOT}/{lang}/solutions/data-analytics/index.html", html)
     print(f"  [+] {lang}/solutions/data-analytics/index.html")
 
@@ -1006,7 +1006,7 @@ def generate_l1_pages(lang):
         {"title": t("sol_aas_child_6_title", lang), "href": f"{root_prefix}solutions/agentic-as-a-service/tri-modal-intelligence-enablement.html", "desc": t("sol_aas_child_6_desc", lang)},
     ]
     content = l1_landing(t("sol_aas_title", lang), t("sol_et_tag", lang), t("sol_aas_subtitle", lang), t("sol_aas_desc", lang), aas_children, related_platforms=["Symphony"], lang=lang)
-    html = page_template(t("sol_aas_title", lang), t("sol_aas_subtitle", lang), "agentic ai, ai agents, autonomous operations", [(t("nav_solutions", lang), "../index.html"), (t("sol_aas_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/agentic-as-a-service/index.html")
+    html = page_template(t("sol_aas_title", lang), t("sol_aas_subtitle", lang), "agentic ai, ai agents, autonomous operations", [(t("nav_solutions", lang), "../../index.html#solutions"), (t("sol_aas_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/agentic-as-a-service/index.html")
     write_page(f"{ROOT}/{lang}/solutions/agentic-as-a-service/index.html", html)
     print(f"  [+] {lang}/solutions/agentic-as-a-service/index.html")
 
@@ -1029,7 +1029,7 @@ def generate_l1_pages(lang):
         {"title": t("svc_sap_child_13_title", lang), "href": f"{root_prefix}solutions/sap-services/sap-managed-services.html", "desc": t("svc_sap_child_13_desc", lang)},
     ]
     content = l1_landing(t("svc_sap_title", lang), t("nav_services", lang), t("svc_sap_subtitle", lang), t("svc_sap_desc", lang), sap_children, related_platforms=["Symphony", "deKorvai", "Anugal"], lang=lang)
-    html = page_template(t("svc_sap_title", lang), t("svc_sap_subtitle", lang), "SAP services, SAP consulting, SAP implementation", [(t("nav_services", lang), "../index.html"), (t("svc_sap_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/sap-services/index.html")
+    html = page_template(t("svc_sap_title", lang), t("svc_sap_subtitle", lang), "SAP services, SAP consulting, SAP implementation", [(t("nav_services", lang), "../../index.html#services"), (t("svc_sap_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/sap-services/index.html")
     write_page(f"{ROOT}/{lang}/solutions/sap-services/index.html", html)
     print(f"  [+] {lang}/solutions/sap-services/index.html")
 
@@ -1048,7 +1048,7 @@ def generate_l1_pages(lang):
         {"title": t("svc_sf_child_9_title", lang), "href": f"{root_prefix}solutions/salesforce-services/agentforce-services.html", "desc": t("svc_sf_child_9_desc", lang)},
     ]
     content = l1_landing(t("svc_sf_title", lang), t("nav_services", lang), t("svc_sf_subtitle", lang), t("svc_sf_desc", lang), sf_children, related_platforms=["Symphony", "deKorvai", "Anugal"], lang=lang)
-    html = page_template(t("svc_sf_title", lang), t("svc_sf_subtitle", lang), "Salesforce services, CRM, Salesforce consulting", [(t("nav_services", lang), "../index.html"), (t("svc_sf_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/salesforce-services/index.html")
+    html = page_template(t("svc_sf_title", lang), t("svc_sf_subtitle", lang), "Salesforce services, CRM, Salesforce consulting", [(t("nav_services", lang), "../../index.html#services"), (t("svc_sf_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/salesforce-services/index.html")
     write_page(f"{ROOT}/{lang}/solutions/salesforce-services/index.html", html)
     print(f"  [+] {lang}/solutions/salesforce-services/index.html")
 
@@ -1063,7 +1063,7 @@ def generate_l1_pages(lang):
         {"title": t("svc_ot_child_5_title", lang), "href": f"{root_prefix}solutions/opentext-services/opentext-training-and-hypercare.html", "desc": t("svc_ot_child_5_desc", lang)},
     ]
     content = l1_landing(t("svc_ot_title", lang), t("nav_services", lang), t("svc_ot_subtitle", lang), t("svc_ot_desc", lang), ot_children, related_platforms=["Symphony", "deKorvai", "Anugal"], lang=lang)
-    html = page_template(t("svc_ot_title", lang), t("svc_ot_subtitle", lang), "OpenText services, ECM, document management", [(t("nav_services", lang), "../index.html"), (t("svc_ot_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/opentext-services/index.html")
+    html = page_template(t("svc_ot_title", lang), t("svc_ot_subtitle", lang), "OpenText services, ECM, document management", [(t("nav_services", lang), "../../index.html#services"), (t("svc_ot_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/opentext-services/index.html")
     write_page(f"{ROOT}/{lang}/solutions/opentext-services/index.html", html)
     print(f"  [+] {lang}/solutions/opentext-services/index.html")
 
@@ -1077,7 +1077,7 @@ def generate_l1_pages(lang):
         {"title": t("svc_cloud_child_4_title", lang), "href": f"{root_prefix}solutions/cloud-infrastructure/cloud-security.html", "desc": t("svc_cloud_child_4_desc", lang)},
     ]
     content = l1_landing(t("svc_cloud_title", lang), t("nav_services", lang), t("svc_cloud_subtitle", lang), t("svc_cloud_desc", lang), cloud_children, related_platforms=["Symphony", "Anugal"], lang=lang)
-    html = page_template(t("svc_cloud_title", lang), t("svc_cloud_subtitle", lang), "cloud services, cloud migration, infrastructure", [(t("nav_services", lang), "../index.html"), (t("svc_cloud_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/cloud-infrastructure/index.html")
+    html = page_template(t("svc_cloud_title", lang), t("svc_cloud_subtitle", lang), "cloud services, cloud migration, infrastructure", [(t("nav_services", lang), "../../index.html#services"), (t("svc_cloud_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/cloud-infrastructure/index.html")
     write_page(f"{ROOT}/{lang}/solutions/cloud-infrastructure/index.html", html)
     print(f"  [+] {lang}/solutions/cloud-infrastructure/index.html")
 
@@ -1093,7 +1093,7 @@ def generate_l1_pages(lang):
         {"title": t("svc_dp_child_6_title", lang), "href": f"{root_prefix}solutions/data-practice/data-analytics-and-bi.html", "desc": t("svc_dp_child_6_desc", lang)},
     ]
     content = l1_landing(t("svc_dp_title", lang), t("nav_services", lang), t("svc_dp_subtitle", lang), t("svc_dp_desc", lang), dp_children, related_platforms=["Symphony", "deKorvai"], lang=lang)
-    html = page_template(t("svc_dp_title", lang), t("svc_dp_subtitle", lang), "data practice, data platforms, data management", [(t("nav_services", lang), "../index.html"), (t("svc_dp_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/data-practice/index.html")
+    html = page_template(t("svc_dp_title", lang), t("svc_dp_subtitle", lang), "data practice, data platforms, data management", [(t("nav_services", lang), "../../index.html#services"), (t("svc_dp_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/data-practice/index.html")
     write_page(f"{ROOT}/{lang}/solutions/data-practice/index.html", html)
     print(f"  [+] {lang}/solutions/data-practice/index.html")
 

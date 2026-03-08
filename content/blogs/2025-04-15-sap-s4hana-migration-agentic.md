@@ -3,8 +3,8 @@ title: "SAP S/4HANA Migration with Agentic Orchestration"
 date: 2025-04-15
 author: "BCS Team"
 type: SAP
-description: "How BCS uses Symphony, DQView, and Anugal to deliver orchestrated S/4HANA migrations with reduced risk and faster timelines."
-keywords: "S/4HANA migration, SAP migration, agentic orchestration, Symphony, DQView, Anugal, SAP transformation, data migration, cutover automation"
+description: "How BCS uses Symphony, deKorvai, and Anugal to deliver orchestrated S/4HANA migrations with reduced risk and faster timelines."
+keywords: "S/4HANA migration, SAP migration, agentic orchestration, Symphony, deKorvai, Anugal, SAP transformation, data migration, cutover automation"
 featured_image: ""
 draft: false
 ---
@@ -21,7 +21,7 @@ SAP S/4HANA migrations are among the most complex technology programs enterprise
 
 **Cutover execution is a high-wire act.** The cutover weekend — when the production system transitions from ECC to S/4HANA — is a precisely choreographed sequence of hundreds of interdependent tasks. A single failure in the sequence can cascade into delays that push the cutover beyond the available downtime window.
 
-BCS addresses each of these challenges through agentic orchestration — deploying Symphony, DQView, and Anugal as an integrated platform layer that brings automation, intelligence, and continuous validation to every phase of the migration.
+BCS addresses each of these challenges through agentic orchestration — deploying Symphony, deKorvai, and Anugal as an integrated platform layer that brings automation, intelligence, and continuous validation to every phase of the migration.
 
 ## Phase One: Assessment and Planning with Symphony
 
@@ -31,15 +31,15 @@ This automated assessment produces a comprehensive baseline of the current opera
 
 The assessment data feeds directly into migration planning, creating a data-driven project plan rather than one based on estimates and assumptions.
 
-## Phase Two: Data Validation with DQView
+## Phase Two: Data Validation with deKorvai
 
-DQView engages early in the migration lifecycle — months before the first test migration — to establish data quality baselines and identify remediation requirements.
+deKorvai engages early in the migration lifecycle — months before the first test migration — to establish data quality baselines and identify remediation requirements.
 
-**Source System Profiling** analyzes the ECC data landscape comprehensively. DQView identifies data quality issues that will cause migration failures: orphaned records without valid references, data type mismatches between ECC and S/4HANA models, values that exceed S/4HANA field length constraints, and business partner data that must be consolidated under the S/4HANA Business Partner model.
+**Source System Profiling** analyzes the ECC data landscape comprehensively. deKorvai identifies data quality issues that will cause migration failures: orphaned records without valid references, data type mismatches between ECC and S/4HANA models, values that exceed S/4HANA field length constraints, and business partner data that must be consolidated under the S/4HANA Business Partner model.
 
-**Continuous Validation** runs throughout the migration program. As data cleansing activities proceed, DQView tracks quality metrics against migration-readiness thresholds. The migration team has real-time visibility into whether data is migration-ready or whether additional remediation is needed — eliminating the common scenario of discovering data issues during mock cutovers.
+**Continuous Validation** runs throughout the migration program. As data cleansing activities proceed, deKorvai tracks quality metrics against migration-readiness thresholds. The migration team has real-time visibility into whether data is migration-ready or whether additional remediation is needed — eliminating the common scenario of discovering data issues during mock cutovers.
 
-**Post-Migration Verification** validates that migrated data in the S/4HANA environment matches source system data within defined tolerance rules. DQView automates the reconciliation process that traditionally requires weeks of manual comparison, producing comprehensive reconciliation reports for audit documentation.
+**Post-Migration Verification** validates that migrated data in the S/4HANA environment matches source system data within defined tolerance rules. deKorvai automates the reconciliation process that traditionally requires weeks of manual comparison, producing comprehensive reconciliation reports for audit documentation.
 
 ## Phase Three: Access Governance with Anugal
 
@@ -63,4 +63,4 @@ The cutover phase is where Symphony's value is most dramatic. Traditional cutove
 
 ## The Integrated Advantage
 
-The critical differentiator of BCS's S/4HANA migration approach is not any individual platform capability — it is the integration of all three platforms into a unified migration fabric. Symphony orchestrates the overall migration program. DQView ensures data readiness throughout. Anugal governs access from role design through cutover. Together, they replace fragmented, manual migration management with coordinated, intelligent, continuously validated migration operations.
+The critical differentiator of BCS's S/4HANA migration approach is not any individual platform capability — it is the integration of all three platforms into a unified migration fabric. Symphony orchestrates the overall migration program. deKorvai ensures data readiness throughout. Anugal governs access from role design through cutover. Together, they replace fragmented, manual migration management with coordinated, intelligent, continuously validated migration operations.

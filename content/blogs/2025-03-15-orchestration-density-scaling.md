@@ -21,9 +21,9 @@ The result is a business model that works but does not compound. A traditional S
 
 BCS operates on a fundamentally different economic model, built around a concept we call **orchestration density**: the number of automated workflows, intelligent operations, and autonomous actions managed per platform instance.
 
-Orchestration density is the key metric because it decouples revenue growth from headcount growth. When BCS onboards a new client, the engagement does not begin with staffing a team of consultants. It begins with deploying Symphony, DQView, and Anugal configurations that leverage existing orchestration patterns, proven automation playbooks, and platform intelligence accumulated across the entire client portfolio.
+Orchestration density is the key metric because it decouples revenue growth from headcount growth. When BCS onboards a new client, the engagement does not begin with staffing a team of consultants. It begins with deploying Symphony, deKorvai, and Anugal configurations that leverage existing orchestration patterns, proven automation playbooks, and platform intelligence accumulated across the entire client portfolio.
 
-Each new deployment increases orchestration density — more workflows per Symphony instance, more data quality rules per DQView profile, more governance policies per Anugal tenant. This density increase requires minimal incremental human effort because the platforms handle execution autonomously.
+Each new deployment increases orchestration density — more workflows per Symphony instance, more data quality rules per deKorvai profile, more governance policies per Anugal tenant. This density increase requires minimal incremental human effort because the platforms handle execution autonomously.
 
 ## How Platform Leverage Works in Practice
 
@@ -31,7 +31,7 @@ Consider two scenarios that illustrate the difference between linear scaling and
 
 **Traditional SI Scenario:** A mid-market manufacturer needs SAP operations support. The SI assigns three consultants for basis operations, two for functional support, and one project manager. Annual cost to the client: significant. Annual cost to the SI: roughly proportional to the revenue, with margins in the fifteen to twenty percent range.
 
-**BCS ASI Scenario:** The same manufacturer engages BCS. Symphony is deployed with orchestration configurations adapted from similar manufacturing clients. DQView connects to the SAP data landscape using established profiling templates. Anugal provisions identity governance policies based on manufacturing industry standards. The BCS team invests concentrated effort during onboarding to configure and validate the platform deployment, then transitions to oversight mode as the platforms assume autonomous operations.
+**BCS ASI Scenario:** The same manufacturer engages BCS. Symphony is deployed with orchestration configurations adapted from similar manufacturing clients. deKorvai connects to the SAP data landscape using established profiling templates. Anugal provisions identity governance policies based on manufacturing industry standards. The BCS team invests concentrated effort during onboarding to configure and validate the platform deployment, then transitions to oversight mode as the platforms assume autonomous operations.
 
 The critical difference emerges over time. When the traditional SI adds a second similar client, they need another five to six consultants. When BCS adds a second similar client, the onboarding effort is reduced because the platforms already contain manufacturing-specific orchestration patterns. The marginal cost of the second client is substantially lower than the first.
 
@@ -43,7 +43,7 @@ Orchestration density creates a compounding advantage that traditional SIs canno
 
 **Pattern Accumulation.** Every operational scenario Symphony encounters — every batch job failure pattern, every integration exception type, every escalation workflow — enriches the platform's orchestration library. These patterns are available to every client deployment, meaning that a problem solved once is solved for every similar environment.
 
-**Operational Intelligence.** DQView's data quality baselines become more refined with each enterprise deployment. Anomaly detection improves as the platform observes data patterns across diverse environments. Scrambling policies evolve as regulatory requirements are interpreted and encoded across multiple compliance frameworks.
+**Operational Intelligence.** deKorvai's data quality baselines become more refined with each enterprise deployment. Anomaly detection improves as the platform observes data patterns across diverse environments. Scrambling policies evolve as regulatory requirements are interpreted and encoded across multiple compliance frameworks.
 
 **Governance Maturity.** Anugal's identity governance policies benefit from cross-enterprise learning. Access patterns, role definitions, and SOD conflict resolution strategies developed for one client inform and improve governance for subsequent deployments.
 

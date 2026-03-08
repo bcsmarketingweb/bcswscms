@@ -425,7 +425,7 @@ def build_content_type(content_dir_name, output_dir, section_label,
 def build_events():
     return build_content_type(
         "events", "events", "Events",
-        "Meet the Agentic System Integrator — BCS at SAP Sapphire, Dreamforce, Gartner forums, and industry events presenting Symphony, DQView, and Anugal.",
+        "Meet the Agentic System Integrator — BCS at SAP Sapphire, Dreamforce, Gartner forums, and industry events presenting Symphony, deKorvai, and Anugal.",
         "BCS events — conferences, forums, and meetups",
         "bcs events, sap sapphire, dreamforce, opentext world",
         schema_type="Event",
@@ -434,7 +434,7 @@ def build_events():
 def build_webinars():
     return build_content_type(
         "webinars", "webinars", "Webinars",
-        "Live and on-demand sessions on Symphony orchestration, DQView data quality, Anugal governance, tri-modal intelligence, and the Agentic System Integrator model.",
+        "Live and on-demand sessions on Symphony orchestration, deKorvai data quality, Anugal governance, tri-modal intelligence, and the Agentic System Integrator model.",
         "BCS webinars on enterprise transformation, orchestration, and AI",
         "enterprise webinars, sap automation webinar, ai orchestration",
     )
@@ -442,7 +442,7 @@ def build_webinars():
 def build_success_stories():
     return build_content_type(
         "success-stories", "success-stories", "Success Stories",
-        "Real outcomes powered by Symphony, DQView, and Anugal — how the Agentic System Integrator model delivers results traditional SIs cannot sustain.",
+        "Real outcomes powered by Symphony, deKorvai, and Anugal — how the Agentic System Integrator model delivers results traditional SIs cannot sustain.",
         "BCS customer success stories across manufacturing, BFSI, retail, and more",
         "enterprise transformation case studies, sap success stories",
     )
@@ -450,7 +450,7 @@ def build_success_stories():
 def build_newsroom():
     return build_content_type(
         "newsroom", "newsroom", "Newsroom",
-        "Press coverage of BCS as the category-defining Agentic System Integrator — Symphony, DQView, Anugal, and the near-zero touch operations revolution.",
+        "Press coverage of BCS as the category-defining Agentic System Integrator — Symphony, deKorvai, Anugal, and the near-zero touch operations revolution.",
         "BCS newsroom — press releases, analyst coverage, and media mentions",
         "bcs press releases, enterprise technology news",
         schema_type="NewsArticle",

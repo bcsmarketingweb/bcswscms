@@ -113,13 +113,13 @@ def generate_homepage(lang):
                 <span>{t("dd_anugal_desc", lang)}</span>
               </div>
             </a>
-            <a href="{en_home}#dqview" class="dropdown-item">
-              <span class="dropdown-icon dqview-icon">
+            <a href="{en_home}#dekorvai" class="dropdown-item">
+              <span class="dropdown-icon dekorvai-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
               </span>
               <div>
-                <strong>DQView</strong>
-                <span>{t("dd_dqview_desc", lang)}</span>
+                <strong>deKorvai</strong>
+                <span>{t("dd_dekorvai_desc", lang)}</span>
               </div>
             </a>
           </div>
@@ -403,7 +403,7 @@ def generate_homepage(lang):
             <h3>{t("pillar2_title", lang)}</h3>
             <p>{t("pillar2_text", lang)}</p>
             <div class="pillar-card-tags">
-              <span>Symphony</span><span>Anugal</span><span>DQView</span><span>400+ Use Cases</span>
+              <span>Symphony</span><span>Anugal</span><span>deKorvai</span><span>400+ Use Cases</span>
             </div>
           </div>
           <div class="pillar-card">
@@ -553,16 +553,16 @@ def generate_homepage(lang):
             <div class="bento-glow anugal-glow"></div>
           </article>
 
-          <!-- DQView Card -->
-          <article class="bento-card bento-medium dqview-card fade-up" id="dqview">
+          <!-- deKorvai Card -->
+          <article class="bento-card bento-medium dekorvai-card fade-up" id="dekorvai">
             <div class="bento-card-header">
-              <div class="platform-badge dqview-badge">
-                <img src="../DQ logo - white.png" alt="DQView" class="platform-logo" style="height:34px;width:auto;">
-                DQView
-              </div>
+              <a href="https://www.dekorvai.com" target="_blank" rel="noopener" class="platform-badge dekorvai-badge" style="color:inherit;text-decoration:none;">
+                <img src="../dekorvai.png" alt="deKorvai" class="platform-logo" style="height:34px;width:auto;">
+                deKorvai <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.5;vertical-align:middle;margin-left:2px;"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+              </a>
             </div>
-            <h3 class="bento-title">{t("dqview_title", lang)}</h3>
-            <p class="bento-desc">{t("dqview_desc", lang)}</p>
+            <h3 class="bento-title">{t("dekorvai_title", lang)}</h3>
+            <p class="bento-desc">{t("dekorvai_desc", lang)}</p>
             <div class="bento-metrics">
               <div class="metric">
                 <span class="metric-value">50%</span>
@@ -589,7 +589,7 @@ def generate_homepage(lang):
               <span class="feature-tag">ETL Pipeline</span>
               <span class="feature-tag">Real-Time Scorecards</span>
             </div>
-            <div class="bento-glow dqview-glow"></div>
+            <div class="bento-glow dekorvai-glow"></div>
           </article>
         </div>
       </div>
@@ -699,10 +699,10 @@ def generate_homepage(lang):
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 {t("about_sap_partner", lang)}
               </div>
-              <div class="highlight">
+              <a href="/gptw/" class="highlight" style="color: inherit; text-decoration: none; cursor: pointer;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                {t("about_gptw", lang)}
-              </div>
+                {t("about_gptw", lang)} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.6;vertical-align:middle;margin-left:4px;"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+              </a>
               <div class="highlight">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
                 {t("about_global", lang)}
@@ -713,42 +713,42 @@ def generate_homepage(lang):
             <h3>{t("about_offices_title", lang)}</h3>
             <div class="location-cards">
               <div class="location">
-                <span class="location-flag">US</span>
+                <span class="location-flag" aria-label="US flag">&#x1F1FA;&#x1F1F8;</span>
                 <div>
                   <strong>United States</strong>
                   <span>Myrtle Beach, SC</span>
                 </div>
               </div>
               <div class="location">
-                <span class="location-flag">NL</span>
+                <span class="location-flag" aria-label="Netherlands flag">&#x1F1F3;&#x1F1F1;</span>
                 <div>
                   <strong>Netherlands</strong>
                   <span>Almere (HQ Europe)</span>
                 </div>
               </div>
               <div class="location">
-                <span class="location-flag">UK</span>
+                <span class="location-flag" aria-label="UK flag">&#x1F1EC;&#x1F1E7;</span>
                 <div>
                   <strong>United Kingdom</strong>
                   <span>Leicester</span>
                 </div>
               </div>
               <div class="location">
-                <span class="location-flag">IN</span>
+                <span class="location-flag" aria-label="India flag">&#x1F1EE;&#x1F1F3;</span>
                 <div>
                   <strong>India</strong>
                   <span>Chennai</span>
                 </div>
               </div>
               <div class="location">
-                <span class="location-flag">DE</span>
+                <span class="location-flag" aria-label="Germany flag">&#x1F1E9;&#x1F1EA;</span>
                 <div>
                   <strong>Germany</strong>
                   <span>Walldorf</span>
                 </div>
               </div>
               <div class="location">
-                <span class="location-flag">AU</span>
+                <span class="location-flag" aria-label="Australia flag">&#x1F1E6;&#x1F1FA;</span>
                 <div>
                   <strong>Australia</strong>
                   <span>Blacktown, NSW</span>
@@ -836,7 +836,7 @@ def generate_homepage(lang):
             <span class="trust-dot"></span>
             <span>{t("cta_trust_gartner", lang)}</span>
             <span class="trust-dot"></span>
-            <span>{t("cta_trust_gptw", lang)}</span>
+            <a href="/gptw/" style="color: inherit; text-decoration: none;"><span>{t("cta_trust_gptw", lang)}</span></a>
           </div>
         </div>
       </div>
@@ -928,7 +928,7 @@ def generate_l1_pages(lang):
         {"title": t("sol_et_child_5_title", lang), "href": f"{root_prefix}solutions/enterprise-transformation/sap-grc.html", "desc": t("sol_et_child_5_desc", lang)},
         {"title": t("sol_et_child_6_title", lang), "href": f"{root_prefix}solutions/enterprise-transformation/sap-toolchain.html", "desc": t("sol_et_child_6_desc", lang)},
     ]
-    content = l1_landing(t("sol_et_title", lang), t("sol_et_tag", lang), t("sol_et_subtitle", lang), t("sol_et_desc", lang), et_children, related_platforms=["Symphony", "DQView", "Anugal"], lang=lang)
+    content = l1_landing(t("sol_et_title", lang), t("sol_et_tag", lang), t("sol_et_subtitle", lang), t("sol_et_desc", lang), et_children, related_platforms=["Symphony", "deKorvai", "Anugal"], lang=lang)
     html = page_template(t("sol_et_title", lang), t("sol_et_subtitle", lang)[:160], "enterprise transformation", [(t("nav_solutions", lang), "../index.html"), (t("sol_et_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/enterprise-transformation/index.html")
     write_page(f"{ROOT}/{lang}/solutions/enterprise-transformation/index.html", html)
     print(f"  [+] {lang}/solutions/enterprise-transformation/index.html")
@@ -948,7 +948,7 @@ def generate_l1_pages(lang):
         {"title": t("sol_cx_child_9_title", lang), "href": f"{root_prefix}solutions/customer-experience/mulesoft-anypoint-platform.html", "desc": t("sol_cx_child_9_desc", lang)},
         {"title": t("sol_cx_child_10_title", lang), "href": f"{root_prefix}solutions/customer-experience/salesforce-appexchange.html", "desc": t("sol_cx_child_10_desc", lang)},
     ]
-    content = l1_landing(t("sol_cx_title", lang), t("sol_et_tag", lang), t("sol_cx_subtitle", lang), t("sol_cx_desc", lang), cx_children, related_platforms=["Symphony", "DQView", "Anugal"], lang=lang)
+    content = l1_landing(t("sol_cx_title", lang), t("sol_et_tag", lang), t("sol_cx_subtitle", lang), t("sol_cx_desc", lang), cx_children, related_platforms=["Symphony", "deKorvai", "Anugal"], lang=lang)
     html = page_template(t("sol_cx_title", lang), t("sol_cx_subtitle", lang)[:160], "customer experience, salesforce", [(t("nav_solutions", lang), "../index.html"), (t("sol_cx_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/customer-experience/index.html")
     write_page(f"{ROOT}/{lang}/solutions/customer-experience/index.html", html)
     print(f"  [+] {lang}/solutions/customer-experience/index.html")
@@ -968,7 +968,7 @@ def generate_l1_pages(lang):
         {"title": t("sol_ec_child_9_title", lang), "href": f"{root_prefix}solutions/enterprise-content/opentext-exstream.html", "desc": t("sol_ec_child_9_desc", lang)},
         {"title": t("sol_ec_child_10_title", lang), "href": f"{root_prefix}solutions/enterprise-content/opentext-documentum.html", "desc": t("sol_ec_child_10_desc", lang)},
     ]
-    content = l1_landing(t("sol_ec_title", lang), t("sol_et_tag", lang), t("sol_ec_subtitle", lang), t("sol_ec_desc", lang), ec_children, related_platforms=["Symphony", "DQView", "Anugal"], lang=lang)
+    content = l1_landing(t("sol_ec_title", lang), t("sol_et_tag", lang), t("sol_ec_subtitle", lang), t("sol_ec_desc", lang), ec_children, related_platforms=["Symphony", "deKorvai", "Anugal"], lang=lang)
     html = page_template(t("sol_ec_title", lang), t("sol_ec_subtitle", lang)[:160], "enterprise content management, opentext", [(t("nav_solutions", lang), "../index.html"), (t("sol_ec_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/enterprise-content/index.html")
     write_page(f"{ROOT}/{lang}/solutions/enterprise-content/index.html", html)
     print(f"  [+] {lang}/solutions/enterprise-content/index.html")
@@ -984,7 +984,7 @@ def generate_l1_pages(lang):
         {"title": t("sol_da_child_5_title", lang), "href": f"{root_prefix}solutions/data-analytics/aws-data-platform.html", "desc": t("sol_da_child_5_desc", lang)},
         {"title": t("sol_da_child_6_title", lang), "href": f"{root_prefix}solutions/data-analytics/gcp-data-platform.html", "desc": t("sol_da_child_6_desc", lang)},
     ]
-    content = l1_landing(t("sol_da_title", lang), t("sol_et_tag", lang), t("sol_da_subtitle", lang), t("sol_da_desc", lang), da_children, related_platforms=["Symphony", "DQView"], lang=lang)
+    content = l1_landing(t("sol_da_title", lang), t("sol_et_tag", lang), t("sol_da_subtitle", lang), t("sol_da_desc", lang), da_children, related_platforms=["Symphony", "deKorvai"], lang=lang)
     html = page_template(t("sol_da_title", lang), t("sol_da_subtitle", lang)[:160], "data analytics, SAP BW, datasphere", [(t("nav_solutions", lang), "../index.html"), (t("sol_da_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/data-analytics/index.html")
     write_page(f"{ROOT}/{lang}/solutions/data-analytics/index.html", html)
     print(f"  [+] {lang}/solutions/data-analytics/index.html")
@@ -1023,7 +1023,7 @@ def generate_l1_pages(lang):
         {"title": t("svc_sap_child_12_title", lang), "href": f"{root_prefix}solutions/sap-services/sap-functional-process-automation.html", "desc": t("svc_sap_child_12_desc", lang)},
         {"title": t("svc_sap_child_13_title", lang), "href": f"{root_prefix}solutions/sap-services/sap-managed-services.html", "desc": t("svc_sap_child_13_desc", lang)},
     ]
-    content = l1_landing(t("svc_sap_title", lang), t("nav_services", lang), t("svc_sap_subtitle", lang), t("svc_sap_desc", lang), sap_children, related_platforms=["Symphony", "DQView", "Anugal"], lang=lang)
+    content = l1_landing(t("svc_sap_title", lang), t("nav_services", lang), t("svc_sap_subtitle", lang), t("svc_sap_desc", lang), sap_children, related_platforms=["Symphony", "deKorvai", "Anugal"], lang=lang)
     html = page_template(t("svc_sap_title", lang), t("svc_sap_subtitle", lang)[:160], "SAP services, SAP consulting, SAP implementation", [(t("nav_services", lang), "../index.html"), (t("svc_sap_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/sap-services/index.html")
     write_page(f"{ROOT}/{lang}/solutions/sap-services/index.html", html)
     print(f"  [+] {lang}/solutions/sap-services/index.html")
@@ -1042,7 +1042,7 @@ def generate_l1_pages(lang):
         {"title": t("svc_sf_child_8_title", lang), "href": f"{root_prefix}solutions/salesforce-services/salesforce-reseller-licensing.html", "desc": t("svc_sf_child_8_desc", lang)},
         {"title": t("svc_sf_child_9_title", lang), "href": f"{root_prefix}solutions/salesforce-services/agentforce-services.html", "desc": t("svc_sf_child_9_desc", lang)},
     ]
-    content = l1_landing(t("svc_sf_title", lang), t("nav_services", lang), t("svc_sf_subtitle", lang), t("svc_sf_desc", lang), sf_children, related_platforms=["Symphony", "DQView", "Anugal"], lang=lang)
+    content = l1_landing(t("svc_sf_title", lang), t("nav_services", lang), t("svc_sf_subtitle", lang), t("svc_sf_desc", lang), sf_children, related_platforms=["Symphony", "deKorvai", "Anugal"], lang=lang)
     html = page_template(t("svc_sf_title", lang), t("svc_sf_subtitle", lang)[:160], "Salesforce services, CRM, Salesforce consulting", [(t("nav_services", lang), "../index.html"), (t("svc_sf_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/salesforce-services/index.html")
     write_page(f"{ROOT}/{lang}/solutions/salesforce-services/index.html", html)
     print(f"  [+] {lang}/solutions/salesforce-services/index.html")
@@ -1057,7 +1057,7 @@ def generate_l1_pages(lang):
         {"title": t("svc_ot_child_4_title", lang), "href": f"{root_prefix}solutions/opentext-services/opentext-managed-services-and-support.html", "desc": t("svc_ot_child_4_desc", lang)},
         {"title": t("svc_ot_child_5_title", lang), "href": f"{root_prefix}solutions/opentext-services/opentext-training-and-hypercare.html", "desc": t("svc_ot_child_5_desc", lang)},
     ]
-    content = l1_landing(t("svc_ot_title", lang), t("nav_services", lang), t("svc_ot_subtitle", lang), t("svc_ot_desc", lang), ot_children, related_platforms=["Symphony", "DQView", "Anugal"], lang=lang)
+    content = l1_landing(t("svc_ot_title", lang), t("nav_services", lang), t("svc_ot_subtitle", lang), t("svc_ot_desc", lang), ot_children, related_platforms=["Symphony", "deKorvai", "Anugal"], lang=lang)
     html = page_template(t("svc_ot_title", lang), t("svc_ot_subtitle", lang)[:160], "OpenText services, ECM, document management", [(t("nav_services", lang), "../index.html"), (t("svc_ot_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/opentext-services/index.html")
     write_page(f"{ROOT}/{lang}/solutions/opentext-services/index.html", html)
     print(f"  [+] {lang}/solutions/opentext-services/index.html")
@@ -1087,7 +1087,7 @@ def generate_l1_pages(lang):
         {"title": t("svc_dp_child_5_title", lang), "href": f"{root_prefix}solutions/data-practice/data-governance-and-quality.html", "desc": t("svc_dp_child_5_desc", lang)},
         {"title": t("svc_dp_child_6_title", lang), "href": f"{root_prefix}solutions/data-practice/data-analytics-and-bi.html", "desc": t("svc_dp_child_6_desc", lang)},
     ]
-    content = l1_landing(t("svc_dp_title", lang), t("nav_services", lang), t("svc_dp_subtitle", lang), t("svc_dp_desc", lang), dp_children, related_platforms=["Symphony", "DQView"], lang=lang)
+    content = l1_landing(t("svc_dp_title", lang), t("nav_services", lang), t("svc_dp_subtitle", lang), t("svc_dp_desc", lang), dp_children, related_platforms=["Symphony", "deKorvai"], lang=lang)
     html = page_template(t("svc_dp_title", lang), t("svc_dp_subtitle", lang)[:160], "data practice, data platforms, data management", [(t("nav_services", lang), "../index.html"), (t("svc_dp_title", lang), None)], content, depth=3, lang=lang, canonical_path=f"{lang}/solutions/data-practice/index.html")
     write_page(f"{ROOT}/{lang}/solutions/data-practice/index.html", html)
     print(f"  [+] {lang}/solutions/data-practice/index.html")

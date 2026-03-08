@@ -440,7 +440,7 @@ address { font-style: normal; }
 
 .symphony-icon { background: rgba(var(--accent-rgb), 0.12); color: var(--accent); }
 .anugal-icon { background: rgba(var(--purple-rgb), 0.12); color: var(--purple); }
-.dqview-icon { background: rgba(var(--emerald-rgb), 0.12); color: var(--emerald); }
+.dekorvai-icon { background: rgba(var(--emerald-rgb), 0.12); color: var(--emerald); }
 
 .dropdown-item div {
   display: flex;
@@ -888,7 +888,7 @@ address { font-style: normal; }
   border: 1px solid rgba(var(--purple-rgb), 0.2);
 }
 
-.dqview-badge {
+.dekorvai-badge {
   background: rgba(var(--emerald-rgb), 0.1);
   color: var(--emerald);
   border: 1px solid rgba(var(--emerald-rgb), 0.2);
@@ -943,7 +943,7 @@ address { font-style: normal; }
 
 .symphony-card .metric-value { color: var(--accent); }
 .anugal-card .metric-value { color: var(--purple); }
-.dqview-card .metric-value { color: var(--emerald); }
+.dekorvai-card .metric-value { color: var(--emerald); }
 
 .metric-label {
   font-size: 0.8125rem;
@@ -1010,7 +1010,7 @@ address { font-style: normal; }
   background: var(--purple);
 }
 
-.dqview-glow {
+.dekorvai-glow {
   bottom: -100px;
   left: -50px;
   background: var(--emerald);

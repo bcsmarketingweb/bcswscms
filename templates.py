@@ -278,14 +278,120 @@ def page_template(title, description, keywords, breadcrumbs, content_html, depth
         <img src="{logo_path}" alt="BCS" class="logo-img" style="height:32px;width:auto;">
         <span class="logo-text">Business Core Solutions</span>
       </a>
-      <ul class="nav-links">
-        <li class="nav-item"><a href="{home_path}#solutions" class="nav-link">{lbl_solutions}</a></li>
-        <li class="nav-item"><a href="{home_path}#platforms" class="nav-link">{lbl_platforms}</a></li>
-        <li class="nav-item"><a href="{home_path}#services" class="nav-link">{lbl_services}</a></li>
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-item has-dropdown">
+          <button class="nav-link" aria-expanded="false" aria-haspopup="true">Platforms <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="dropdown-menu">
+            <a href="{home_path}#symphony" class="dropdown-item">
+              <span class="dropdown-icon symphony-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+              </span>
+              <div>
+                <strong>Symphony</strong>
+                <span>Orchestration Control Plane</span>
+              </div>
+            </a>
+            <a href="{home_path}#anugal" class="dropdown-item">
+              <span class="dropdown-icon anugal-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <div>
+                <strong>Anugal</strong>
+                <span>Identity Governance &amp; Administration</span>
+              </div>
+            </a>
+            <a href="{home_path}#dekorvai" class="dropdown-item">
+              <span class="dropdown-icon dekorvai-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </span>
+              <div>
+                <strong>deKorvai</strong>
+                <span>Data Quality, Scrambling &amp; ETL</span>
+              </div>
+            </a>
+          </div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <button class="nav-link" aria-expanded="false" aria-haspopup="true">Solutions <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="dropdown-menu">
+            <a href="{"../" * depth}solutions/enterprise-transformation/index.html" class="dropdown-item">
+              <div>
+                <strong>Enterprise Transformation</strong>
+                <span>SAP Cloud ERP, RISE, GROW, BTP &amp; more</span>
+              </div>
+            </a>
+            <a href="{"../" * depth}solutions/customer-experience/index.html" class="dropdown-item">
+              <div>
+                <strong>Customer Experience</strong>
+                <span>Salesforce Sales, Service, Marketing &amp; Data Cloud</span>
+              </div>
+            </a>
+            <a href="{"../" * depth}solutions/enterprise-content/index.html" class="dropdown-item">
+              <div>
+                <strong>Enterprise Content</strong>
+                <span>OpenText ECM, Archive, Capture &amp; Exstream</span>
+              </div>
+            </a>
+            <a href="{"../" * depth}solutions/data-analytics/index.html" class="dropdown-item">
+              <div>
+                <strong>Data &amp; Analytics</strong>
+                <span>SAP BW, Datasphere, Azure, AWS &amp; GCP Data Platforms</span>
+              </div>
+            </a>
+            <a href="{"../" * depth}solutions/agentic-as-a-service/index.html" class="dropdown-item">
+              <div>
+                <strong>Agentic As A Service</strong>
+                <span>AI Agent Design, Orchestration &amp; Autonomous Operations</span>
+              </div>
+            </a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="{home_path}#cases" class="nav-link">Customers</a></li>
+        <li class="nav-item"><a href="{"../" * depth}industries/index.html" class="nav-link">Industries</a></li>
+        <li class="nav-item has-dropdown">
+          <button class="nav-link" aria-expanded="false" aria-haspopup="true">Services <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="dropdown-menu">
+            <a href="{"../" * depth}solutions/sap-services/index.html" class="dropdown-item">
+              <div>
+                <strong>SAP Services</strong>
+                <span>Consulting, Implementation, Migration &amp; AMS</span>
+              </div>
+            </a>
+            <a href="{"../" * depth}solutions/salesforce-services/index.html" class="dropdown-item">
+              <div>
+                <strong>Salesforce Services</strong>
+                <span>Consulting, Development, Integration &amp; AMS</span>
+              </div>
+            </a>
+            <a href="{"../" * depth}solutions/opentext-services/index.html" class="dropdown-item">
+              <div>
+                <strong>OpenText Services</strong>
+                <span>Consulting, Implementation &amp; Managed Services</span>
+              </div>
+            </a>
+            <a href="{"../" * depth}solutions/cloud-infrastructure/index.html" class="dropdown-item">
+              <div>
+                <strong>Cloud &amp; Infrastructure</strong>
+                <span>Migration, DevOps, Security &amp; Management</span>
+              </div>
+            </a>
+            <a href="{"../" * depth}solutions/data-practice/index.html" class="dropdown-item">
+              <div>
+                <strong>Data Practice</strong>
+                <span>Data Platforms on Azure, AWS, GCP, SAP BW &amp; Datasphere</span>
+              </div>
+            </a>
+          </div>
+        </li>
         <li class="nav-item"><a href="{"../" * depth}insights/index.html" class="nav-link">{lbl_insights}</a></li>
         <li class="nav-item"><a href="{home_path}#about" class="nav-link">{lbl_about}</a></li>
       </ul>{lang_switcher}
-      <a href="#" onclick="Calendly.initPopupWidget({{url:'https://calendly.com/symphonydemo/bcs'}});return false;" class="nav-cta">{lbl_book_demo}</a>
+      <div class="nav-actions">
+        <a href="#" onclick="Calendly.initPopupWidget({{url:'https://calendly.com/symphonydemo/bcs'}});return false;" class="btn btn-primary nav-cta">{lbl_book_demo}</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </nav>
   </header>
 

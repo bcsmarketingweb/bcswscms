@@ -40,10 +40,111 @@
         <img src="../BCS Logo_White.png" alt="BCS" class="logo-img" style="height:32px;width:auto;">
         <span class="logo-text">Business Core Solutions</span>
       </a>
-      <ul class="nav-links">
-        <li class="nav-item"><a href="../index.html#solutions" class="nav-link">Solutions</a></li>
-        <li class="nav-item"><a href="../index.html#platforms" class="nav-link">Platforms</a></li>
-        <li class="nav-item"><a href="../index.html#services" class="nav-link">Services</a></li>
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-item has-dropdown">
+          <button class="nav-link" aria-expanded="false" aria-haspopup="true">Platforms <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="dropdown-menu">
+            <a href="../index.html#symphony" class="dropdown-item">
+              <span class="dropdown-icon symphony-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+              </span>
+              <div>
+                <strong>Symphony</strong>
+                <span>Orchestration Control Plane</span>
+              </div>
+            </a>
+            <a href="../index.html#anugal" class="dropdown-item">
+              <span class="dropdown-icon anugal-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <div>
+                <strong>Anugal</strong>
+                <span>Identity Governance &amp; Administration</span>
+              </div>
+            </a>
+            <a href="../index.html#dekorvai" class="dropdown-item">
+              <span class="dropdown-icon dekorvai-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </span>
+              <div>
+                <strong>deKorvai</strong>
+                <span>Data Quality, Scrambling &amp; ETL</span>
+              </div>
+            </a>
+          </div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <button class="nav-link" aria-expanded="false" aria-haspopup="true">Solutions <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="dropdown-menu">
+            <a href="../solutions/enterprise-transformation/index.html" class="dropdown-item">
+              <div>
+                <strong>Enterprise Transformation</strong>
+                <span>SAP Cloud ERP, RISE, GROW, BTP &amp; more</span>
+              </div>
+            </a>
+            <a href="../solutions/customer-experience/index.html" class="dropdown-item">
+              <div>
+                <strong>Customer Experience</strong>
+                <span>Salesforce Sales, Service, Marketing &amp; Data Cloud</span>
+              </div>
+            </a>
+            <a href="../solutions/enterprise-content/index.html" class="dropdown-item">
+              <div>
+                <strong>Enterprise Content</strong>
+                <span>OpenText ECM, Archive, Capture &amp; Exstream</span>
+              </div>
+            </a>
+            <a href="../solutions/data-analytics/index.html" class="dropdown-item">
+              <div>
+                <strong>Data &amp; Analytics</strong>
+                <span>SAP BW, Datasphere, Azure, AWS &amp; GCP Data Platforms</span>
+              </div>
+            </a>
+            <a href="../solutions/agentic-as-a-service/index.html" class="dropdown-item">
+              <div>
+                <strong>Agentic As A Service</strong>
+                <span>AI Agent Design, Orchestration &amp; Autonomous Operations</span>
+              </div>
+            </a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="../index.html#cases" class="nav-link">Customers</a></li>
+        <li class="nav-item"><a href="../industries/index.html" class="nav-link">Industries</a></li>
+        <li class="nav-item has-dropdown">
+          <button class="nav-link" aria-expanded="false" aria-haspopup="true">Services <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="dropdown-menu">
+            <a href="../solutions/sap-services/index.html" class="dropdown-item">
+              <div>
+                <strong>SAP Services</strong>
+                <span>Consulting, Implementation, Migration &amp; AMS</span>
+              </div>
+            </a>
+            <a href="../solutions/salesforce-services/index.html" class="dropdown-item">
+              <div>
+                <strong>Salesforce Services</strong>
+                <span>Consulting, Development, Integration &amp; AMS</span>
+              </div>
+            </a>
+            <a href="../solutions/opentext-services/index.html" class="dropdown-item">
+              <div>
+                <strong>OpenText Services</strong>
+                <span>Consulting, Implementation &amp; Managed Services</span>
+              </div>
+            </a>
+            <a href="../solutions/cloud-infrastructure/index.html" class="dropdown-item">
+              <div>
+                <strong>Cloud &amp; Infrastructure</strong>
+                <span>Migration, DevOps, Security &amp; Management</span>
+              </div>
+            </a>
+            <a href="../solutions/data-practice/index.html" class="dropdown-item">
+              <div>
+                <strong>Data Practice</strong>
+                <span>Data Platforms on Azure, AWS, GCP, SAP BW &amp; Datasphere</span>
+              </div>
+            </a>
+          </div>
+        </li>
         <li class="nav-item"><a href="../insights/index.html" class="nav-link">Insights</a></li>
         <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
       </ul>
@@ -52,7 +153,12 @@
         <a href="../de/index.html" class="lang-link">DE</a>
         <a href="../nl/index.html" class="lang-link">NL</a>
       </div>
-      <a href="#" onclick="Calendly.initPopupWidget({url:'https://calendly.com/symphonydemo/bcs'});return false;" class="nav-cta">Book a Demo</a>
+      <div class="nav-actions">
+        <a href="#" onclick="Calendly.initPopupWidget({url:'https://calendly.com/symphonydemo/bcs'});return false;" class="btn btn-primary nav-cta">Book a Demo</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </nav>
   </header>
 
@@ -77,7 +183,7 @@
             <span class="insight-type">On-Demand</span>
           </div>
           <h3>Symphony + Agentforce: Building Cross-Platform Agentic AI Operations</h3>
-          <p>How Symphony enables Agentforce agents to operate across Salesforce, SAP, and enterprise systems â€” true cross-platform agentic operations.</p>
+          <p>How Symphony enables Agentforce agents to operate across Salesforce, SAP, and enterprise systems — true cross-platform agentic operations.</p>
           <span class="card-link">Watch replay &rarr;</span>
         </a>
         <a href="webinars/orchestration-density-vs-consultant-density.html" class="insight-card">
@@ -85,7 +191,7 @@
             <span class="insight-type">Live</span>
           </div>
           <h3>Orchestration Density vs. Consultant Density: The ASI Economic Model</h3>
-          <p>Why the Agentic System Integrator model delivers better outcomes at lower cost â€” quantifying the value of platform-driven scaling vs. headcount-driven scaling.</p>
+          <p>Why the Agentic System Integrator model delivers better outcomes at lower cost — quantifying the value of platform-driven scaling vs. headcount-driven scaling.</p>
           <span class="card-link">Register now &rarr;</span>
         </a>
         <a href="webinars/tri-modal-intelligence-in-practice.html" class="insight-card">
@@ -93,7 +199,7 @@
             <span class="insight-type">Live</span>
           </div>
           <h3>Tri-Modal Intelligence in Practice: From Rule-Based to Ambient Autonomous Operations</h3>
-          <p>Real enterprise examples of BCS's tri-modal intelligence model â€” agents making operational decisions in production, evolving toward ambient autonomous systems.</p>
+          <p>Real enterprise examples of BCS's tri-modal intelligence model — agents making operational decisions in production, evolving toward ambient autonomous systems.</p>
           <span class="card-link">Register now &rarr;</span>
         </a>
         <a href="webinars/anugal-iga-autonomous-identity-governance.html" class="insight-card">
@@ -101,7 +207,7 @@
             <span class="insight-type">On-Demand</span>
           </div>
           <h3>Anugal IGA: Autonomous Identity Governance for the 70% Gap</h3>
-          <p>Identity governance for the applications your IGA tool can't reach â€” autonomous access reviews, compliance attestation, and near-zero touch identity operations.</p>
+          <p>Identity governance for the applications your IGA tool can't reach — autonomous access reviews, compliance attestation, and near-zero touch identity operations.</p>
           <span class="card-link">Watch replay &rarr;</span>
         </a>
         <a href="webinars/dqview-s4hana-migrations.html" class="insight-card">
@@ -109,7 +215,7 @@
             <span class="insight-type">On-Demand</span>
           </div>
           <h3>deKorvai for S/4HANA Migrations: Unifying Data Quality, Scrambling, and ETL</h3>
-          <p>How deKorvai's three capabilities ensure data readiness before, during, and after your S/4HANA transformation â€” one platform, not three tools.</p>
+          <p>How deKorvai's three capabilities ensure data readiness before, during, and after your S/4HANA transformation — one platform, not three tools.</p>
           <span class="card-link">Watch replay &rarr;</span>
         </a>
         <a href="webinars/symphony-deep-dive-orchestration-control-plane.html" class="insight-card">
@@ -117,7 +223,7 @@
             <span class="insight-type">Live</span>
           </div>
           <h3>Symphony Deep Dive: The Orchestration Control Plane Behind Near-Zero Touch Operations</h3>
-          <p>45-minute live walkthrough of Symphony's orchestration engine â€” batch operations, integration layer, monitoring, and workflow orchestration across SAP, Salesforce, and Dynamics.</p>
+          <p>45-minute live walkthrough of Symphony's orchestration engine — batch operations, integration layer, monitoring, and workflow orchestration across SAP, Salesforce, and Dynamics.</p>
           <span class="card-link">Register now &rarr;</span>
         </a>
         </div>
@@ -128,7 +234,7 @@
   <section class="page-cta-section">
     <div class="container">
       <h2>Ready for Near-Zero Touch Enterprise Operations?</h2>
-      <p>See how BCS â€” the World's First Agentic System Integrator â€” delivers autonomous operations through Symphony, deKorvai, and Anugal.</p>
+      <p>See how BCS — the World's First Agentic System Integrator — delivers autonomous operations through Symphony, deKorvai, and Anugal.</p>
       <div class="page-cta-buttons">
         <a href="#" onclick="Calendly.initPopupWidget({url:'https://calendly.com/symphonydemo/bcs'});return false;" class="btn-primary">Book a Demo</a>
         <a href="../index.html" class="btn-secondary">Explore Platforms</a>
@@ -139,7 +245,7 @@
   <footer class="page-footer">
     <div class="container">
       <div class="footer-bottom">
-        <p>Â© 2026 Business Core Solutions. All rights reserved.</p>
+        <p>© 2026 Business Core Solutions. All rights reserved.</p>
         <p>The World's First Agentic System Integrator.</p>
       </div>
     </div>
